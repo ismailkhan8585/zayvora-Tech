@@ -36,7 +36,7 @@ export default function LoadingPage() {
             Innovating Tomorrow, Today
           </p>
           <p className="text-white/60 text-sm leading-relaxed max-w-[280px] mx-auto">
-            Loading cutting-edge IT solutions and digital transformation services...
+            Loading cutting-edge IT solutions and digital transformation services......
           </p>
         </div>
         
