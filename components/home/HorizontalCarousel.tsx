@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
 
 interface CarouselItem {
   id: string
@@ -31,28 +30,14 @@ export default function HorizontalCarousel({ items, renderItem, keyExtractor }: 
           }
         `}</style>
         
-        <motion.div 
-          className="flex gap-6 px-4 md:px-8"
-          animate={{
-            x: [0, -1000]
-          }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 20,
-              ease: "linear",
-            },
-          }}
-          style={{ width: 'max-content' }}
-        >
-          {/* Duplicate items for seamless infinite scroll */}
-          {[...items, ...items, ...items].map((item, index) => (
+        <div className="flex gap-6 px-4 md:px-8" style={{ width: 'max-content' }}>
+          {/* Display items statically */}
+          {items.map((item, index) => (
             <div key={`${keyExtractor(item)}-${index}`} className="flex-shrink-0 w-72 md:w-80">
               {renderItem(item)}
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   )

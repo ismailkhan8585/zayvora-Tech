@@ -8,7 +8,7 @@ let prisma: PrismaClient
 
 const prismaClientSingletonGenerator = () => {
   return new PrismaClient({
-    log: process.env.NODE_ENV === 'development' ? ['error'] : ['error'],
+    log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   })
 }
 

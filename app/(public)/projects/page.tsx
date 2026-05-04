@@ -1,23 +1,22 @@
+import { prisma } from '@/lib/prisma'
 import ProjectCard from '@/components/home/ProjectCard'
 import HeroNew from '@/components/home/HeroNew'
 
-export const dynamic = 'force-dynamic'
-
-async function getProjects() {
-  try {
-    const res = await fetch(`${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/api/admin/projects`, {
-      cache: 'no-store'
-    })
-    if (!res.ok) throw new Error('Failed to fetch projects')
-    return await res.json()
-  } catch (error) {
-    console.error('Error fetching projects:', error)
-    return []
-  }
-}
+export const revalidate = 60
 
 export default async function ProjectsPage() {
-  const displayProjects = await getProjects()
+  let displayProjects: any[] = []
+
+  try {
+    const projects = await prisma.project.findMany({
+      where: { active: true },
+      orderBy: { order: 'asc' }
+    })
+    displayProjects = projects && projects.length > 0 ? projects : []
+  } catch (error) {
+    console.error('ProjectsPage: Prisma query failed, falling back to empty array', error)
+    displayProjects = []
+  }
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden">

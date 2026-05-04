@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+
 import { useState } from 'react'
 
 interface TeamMember {
@@ -21,10 +21,7 @@ interface TeamCardProps {
   member: TeamMember
 }
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
+
 
 export default function TeamCard({ member }: TeamCardProps) {
   const whatsappNumber = member.whatsapp.replace(/[^0-9]/g, '')
@@ -34,9 +31,8 @@ export default function TeamCard({ member }: TeamCardProps) {
   const skills = member.skills && member.skills.length > 0 ? member.skills : []
 
   return (
-    <motion.div
-      variants={itemVariants}
-      className="group relative bg-white rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.2)] border border-gray-200/70 hover:border-gray-300"
+    <div
+      className="group relative bg-white rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.2)] border border-gray-200/70 hover:border-gray-300 animate-in fade-in slide-in-from-bottom-4"
     >
       {/* Header with cover image effect - reduced height */}
       <div className="relative h-16 bg-gradient-to-r from-[#7b2fbe] to-[#7b2fbe] overflow-hidden">
@@ -55,7 +51,6 @@ export default function TeamCard({ member }: TeamCardProps) {
                 fill
                 className="object-cover"
                 onError={() => setImageError(true)}
-                unoptimized
               />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-[#7b2fbe] to-[#7b2fbe] flex items-center justify-center">
@@ -149,6 +144,6 @@ export default function TeamCard({ member }: TeamCardProps) {
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }

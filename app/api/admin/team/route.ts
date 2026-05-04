@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth"
 import { prisma } from '@/lib/prisma'
-import { uploadToCloudinary } from '@/lib/cloudinary-upload'
 
 export async function GET() {
   try {
@@ -25,41 +24,8 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const formData = await request.formData()
-    const name = formData.get('name') as string
-    const role = formData.get('role') as string
-    const bio = formData.get('bio') as string
-    const shortBio = formData.get('shortBio') as string
-    const experience = formData.get('experience') as string
-    const skillsStr = formData.get('skills') as string
-    const phone = formData.get('phone') as string
-    const whatsapp = formData.get('whatsapp') as string
-    const linkedin = formData.get('linkedin') as string
-    const portfolio = formData.get('portfolio') as string
-    const github = formData.get('github') as string
-    const twitter = formData.get('twitter') as string
-    const facebook = formData.get('facebook') as string
-    const email = formData.get('email') as string
-    const image = formData.get('image') as File
-
-    // Parse skills array from comma-separated string
-    const skills = skillsStr ? skillsStr.split(',').map(s => s.trim()).filter(Boolean) : []
-
-    let imageUrl = ''
-    
-    if (image && image.size > 0) {
-      try {
-        const bytes = await image.arrayBuffer()
-        const buffer = Buffer.from(bytes)
-        imageUrl = await uploadToCloudinary(buffer, 'barozkhan/team', image.type || 'image/png')
-        console.log('Image uploaded successfully:', imageUrl)
-      } catch (uploadError) {
-        console.error('Cloudinary upload error:', uploadError)
-        throw uploadError
-      }
-    } else {
-      console.log('No image provided or image is empty')
-    }
+    const body = await request.json()
+    const { name, role, bio, shortBio, experience, skills, phone, whatsapp, linkedin, portfolio, github, twitter, facebook, email, active, order, imageUrl, coverImage } = body
 
     const member = await prisma.teamMember.create({
       data: {
@@ -68,7 +34,7 @@ export async function POST(request: NextRequest) {
         bio: bio || null,
         shortBio: shortBio || null,
         experience: experience || null,
-        skills,
+        skills: skills || [],
         phone: phone || null,
         whatsapp: whatsapp || null,
         linkedin: linkedin || null,
@@ -77,10 +43,10 @@ export async function POST(request: NextRequest) {
         twitter: twitter || null,
         facebook: facebook || null,
         email: email || null,
-        imageUrl,
-        coverImage: '',
-        active: true,
-        order: 0
+        imageUrl: imageUrl || '',
+        coverImage: coverImage || '',
+        active: active ?? true,
+        order: order || 0
       }
     })
 

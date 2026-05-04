@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+import { uploadImage } from '@/lib/cloudinary-frontend'
+
 import Image from 'next/image'
 
 interface ChildServiceFormProps {
@@ -47,7 +48,9 @@ export default function ChildServiceForm({
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(childService?.imageUrl || '')
   const [dragActive, setDragActive] = useState(false)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm()
+  const { success, error: showError } = useNotification()
   
   const imageRegister = register('image') as any
 
@@ -67,54 +70,26 @@ export default function ChildServiceForm({
     setLoading(true)
     
     try {
-      const formData = new FormData()
-      formData.append('name', data.name)
-      formData.append('description', data.description)
-      if (data.shortDescription) {
-        formData.append('shortDescription', data.shortDescription)
+      let imageUrl = childService?.imageUrl || ''
+
+      // Upload image if selected
+      if (selectedFile) {
+        imageUrl = await uploadImage(selectedFile, 'zayvora/child-services')
       }
-      if (data.icon) {
-        formData.append('icon', data.icon)
-      }
-      if (data.price) {
-        formData.append('price', data.price)
-      }
-      if (data.duration) {
-        formData.append('duration', data.duration)
-      }
-      formData.append('parentServiceId', parentServiceId)
-      
-      // Add features
-      if (data.features) {
-        let featuresArray: string[] = []
-        if (Array.isArray(data.features)) {
-          featuresArray = data.features as string[]
-        } else if (typeof data.features === 'string') {
-          featuresArray = data.features.split(',').map((f: string) => f.trim()).filter((f: string) => f)
-        }
-        featuresArray.forEach((feature: string) => {
-          formData.append('features', feature)
-        })
-      }
-      
-      // Add technologies
-      if (data.technologies) {
-        let technologiesArray: string[] = []
-        if (Array.isArray(data.technologies)) {
-          technologiesArray = data.technologies as string[]
-        } else if (typeof data.technologies === 'string') {
-          technologiesArray = data.technologies.split(',').map((t: string) => t.trim()).filter((t: string) => t)
-        }
-        technologiesArray.forEach((tech: string) => {
-          formData.append('technologies', tech)
-        })
-      }
-      
-      formData.append('active', data.active)
-      formData.append('order', data.order || '0')
-      
-      if (data.image && data.image[0]) {
-        formData.append('image', data.image[0])
+
+      const payload = {
+        name: data.name,
+        description: data.description,
+        shortDescription: data.shortDescription || '',
+        icon: data.icon || '',
+        price: data.price ? parseFloat(data.price) : null,
+        duration: data.duration || '',
+        parentServiceId,
+        features: data.features ? (Array.isArray(data.features) ? data.features : data.features.split(',').map((f: string) => f.trim()).filter((f: string) => f.length > 0)) : [],
+        technologies: data.technologies ? (Array.isArray(data.technologies) ? data.technologies : data.technologies.split(',').map((t: string) => t.trim()).filter((t: string) => t.length > 0)) : [],
+        active: data.active ?? true,
+        order: parseInt(data.order) || 0,
+        imageUrl
       }
 
       const url = childService 
@@ -125,26 +100,36 @@ export default function ChildServiceForm({
 
       const res = await fetch(url, {
         method,
-        body: formData,
-        credentials: 'include'
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
       })
 
       if (res.ok) {
-        toast.success(childService ? 'Child service updated!' : 'Child service created!')
+        success(childService ? 'Child service updated!' : 'Child service created!')
         onSuccess()
       } else {
-        let errorMessage = 'Failed to save child service'
-        try {
-          const errorData = await res.json()
-          errorMessage = errorData.error || errorData.details || errorMessage
-        } catch (e) {}
-        toast.error(errorMessage)
+        const errorData = await res.json()
+        throw new Error(errorData.error || 'Failed to save child service')
       }
     } catch (error) {
-      console.error('Error saving child service:', error)
-      toast.error('Failed to save child service')
+      showError(error instanceof Error ? error.message : 'Failed to save child service')
+      console.error(error)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setSelectedFile(file)
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string)
+      }
+      reader.readAsDataURL(file)
     }
   }
 
@@ -171,21 +156,9 @@ export default function ChildServiceForm({
     }
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault()
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0]
-      const reader = new FileReader()
-      reader.onload = (e) => setImagePreview(e.target?.result as string)
-      reader.readAsDataURL(file)
-    }
-  }
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-lg shadow-lg p-4 md:p-6 mb-6"
+    <div
+      className="bg-white rounded-lg shadow-lg p-4 md:p-6 mb-6 animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold text-gray-900">
@@ -358,7 +331,6 @@ export default function ChildServiceForm({
                   width={200}
                   height={150}
                   className="mx-auto rounded-lg object-cover"
-                  unoptimized
                 />
                 <button
                   type="button"
@@ -442,6 +414,6 @@ export default function ChildServiceForm({
           </button>
         </div>
       </form>
-    </motion.div>
+    </div>
   )
 }

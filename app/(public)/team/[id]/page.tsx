@@ -3,7 +3,7 @@ import ServiceCard from '@/components/home/ServiceCard'
 import HeroNew from '@/components/home/HeroNew'
 import Link from 'next/link' 
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 // Default IT services
 const defaultServices = [

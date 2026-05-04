@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useParams } from 'next/navigation'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 import ChildServiceForm from '@/components/admin/ChildServiceForm'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -45,6 +45,7 @@ function ChildrenPageContent() {
   const router = useRouter()
   const params = useParams()
   const serviceId = params.serviceId as string
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
 
   useEffect(() => {
     if (serviceId) {
@@ -53,6 +54,7 @@ function ChildrenPageContent() {
   }, [serviceId])
 
   const fetchData = async () => {
+    const loadingId = showLoading('Loading service details...')
     try {
       setLoading(true)
       // Fetch parent service
@@ -70,14 +72,16 @@ function ChildrenPageContent() {
       }
     } catch (error) {
       console.error('Error fetching data:', error)
-      toast.error('Failed to fetch data')
+      showError('Failed to fetch data')
     } finally {
       setLoading(false)
+      dismiss(loadingId)
     }
   }
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this child service?')) return
+    const loadingId = showLoading('Deleting child service...')
     
     try {
       const res = await fetch(`/api/admin/child-services/${id}`, {
@@ -85,13 +89,15 @@ function ChildrenPageContent() {
       })
       
       if (res.ok) {
-        toast.success('Child service deleted successfully')
+        success('Child service deleted successfully')
         fetchData()
       } else {
-        toast.error('Failed to delete child service')
+        showError('Failed to delete child service')
       }
     } catch (error) {
-      toast.error('Failed to delete child service')
+      showError('Failed to delete child service')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -164,7 +170,6 @@ function ChildrenPageContent() {
                   alt={parentService.title}
                   fill
                   className="object-cover"
-                  unoptimized
                 />
               </div>
             )}
@@ -226,7 +231,6 @@ function ChildrenPageContent() {
                     alt={childService.name}
                     fill
                     className="object-cover"
-                    unoptimized
                   />
                 </div>
               )}

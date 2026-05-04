@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 
 interface PricingTier {
   name: string
@@ -87,30 +86,16 @@ const addOns = [
 ]
 
 export default function PricingSection() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-
   return (
     <section id="pricing" className="py-8 md:py-12 lg:py-16 bg-white relative overflow-hidden">
-      <div className="absolute top-20 right-20 w-64 h-64 bg-[#A376FF]/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#8C52FF]/10 rounded-full blur-3xl animate-pulse-slower"></div>
-      <div className="absolute top-40 left-40 w-48 h-48 bg-[#A2B52A]/10 rounded-full blur-2xl animate-float"></div>
-      <div className="absolute bottom-40 right-40 w-56 h-56 bg-[#A376FF]/10 rounded-full blur-2xl animate-float-delayed"></div>
+      <div className="absolute top-20 right-20 w-64 h-64 bg-[#A376FF]/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#8C52FF]/10 rounded-full blur-3xl"></div>
+      <div className="absolute top-40 left-40 w-48 h-48 bg-[#A2B52A]/10 rounded-full blur-2xl"></div>
+      <div className="absolute bottom-40 right-40 w-56 h-56 bg-[#A376FF]/10 rounded-full blur-2xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-4 md:mb-16"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-gradient-to-r from-[#8C52FF]/8 to-[#A2B52A]/6 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/2"
-          >
+        <div className="text-center mb-4 md:mb-16">
+          <div className="bg-gradient-to-r from-[#8C52FF]/8 to-[#A2B52A]/6 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/2">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-3">
               Simple,{' '}
               <span className="text-[#8C52FF]">Transparent</span>
@@ -126,20 +111,13 @@ export default function PricingSection() {
               <span className="w-8 h-1 rounded-full bg-gradient-to-r from-[#8C52FF]/40 to-[#A2B52A]/40"></span>
               <span className="w-2 h-2 rounded-full bg-[#A2B52A]/40"></span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
           {pricingTiers.map((tier, index) => (
-            <motion.div
+            <div
               key={tier.name}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              onHoverStart={() => setHoveredIndex(index)}
-              onHoverEnd={() => setHoveredIndex(null)}
               className={`relative rounded-2xl p-6 flex flex-col ${
                 tier.popular
                   ? 'bg-gradient-to-br from-[#8C52FF] to-[#A376FF] text-white lg:scale-105 z-10 shadow-xl'
@@ -201,17 +179,11 @@ export default function PricingSection() {
               >
                 Get Started
               </a>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="bg-[#f8f9fa] rounded-3xl p-8 md:p-10 border border-[#8C52FF]/10"
-        >
+        <div className="bg-[#f8f9fa] rounded-3xl p-8 md:p-10 border border-[#8C52FF]/10">
           <h3 className="text-2xl font-bold text-center text-[#3A3A3A] mb-8">
             Add-Ons <span className="text-[#8C52FF]">(Optional Services)</span>
           </h3>
@@ -227,75 +199,8 @@ export default function PricingSection() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
-
-      <style jsx>{`
-        @keyframes pulse-slow {
-          0%,
-          100% {
-            opacity: 0.3;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.6;
-            transform: scale(1.1);
-          }
-        }
-        @keyframes pulse-slower {
-          0%,
-          100% {
-            opacity: 0.2;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.5;
-            transform: scale(1.2);
-          }
-        }
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0px) translateX(0px);
-          }
-          25% {
-            transform: translateY(-15px) translateX(10px);
-          }
-          50% {
-            transform: translateY(10px) translateX(-10px);
-          }
-          75% {
-            transform: translateY(-5px) translateX(15px);
-          }
-        }
-        @keyframes float-delayed {
-          0%,
-          100% {
-            transform: translateY(0px) translateX(0px);
-          }
-          25% {
-            transform: translateY(15px) translateX(-10px);
-          }
-          50% {
-            transform: translateY(-10px) translateX(10px);
-          }
-          75% {
-            transform: translateY(5px) translateX(-15px);
-          }
-        }
-        .animate-pulse-slow {
-          animation: pulse-slow 6s ease-in-out infinite;
-        }
-        .animate-pulse-slower {
-          animation: pulse-slower 7s ease-in-out infinite;
-        }
-        .animate-float {
-          animation: float 12s ease-in-out infinite;
-        }
-        .animate-float-delayed {
-          animation: float-delayed 14s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   )
 }

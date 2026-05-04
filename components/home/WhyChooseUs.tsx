@@ -110,7 +110,7 @@
 
 'use client'
 
-import { motion } from 'framer-motion'
+
 import { CheckCircle2, Layers, Users, HeadphonesIcon, BarChart3, Globe, Wallet, Shield } from 'lucide-react'
 
 const advantages = [
@@ -171,48 +171,32 @@ export default function WhyChooseUs() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Intro - matching projects section style */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
+        <div 
+          className="text-center mb-12 md:mb-16 animate-in fade-in slide-in-from-bottom-8 duration-500"
         >
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4"
+          <h2 
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
           >
             Why Choose <span className="text-[#b5cc00] relative inline-block">Zayvora Tech?
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#b5cc00]/30 rounded-full"></span>
             </span>
-          </motion.h2>
+          </h2>
           
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed"
+          <p 
+            className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400"
           >
             In a crowded digital services market, Zayvora Tech stands apart through genuine commitment, 
             comprehensive coverage, and a lifetime partnership model.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Advantages Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {advantages.map((item, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 + index * 0.05 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300"
+              className={`group relative bg-white rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4`}
+              style={{ animationDelay: `${100 + index * 50}ms`, animationFillMode: 'both' }}
             >
               {/* Icon container - matching projects section card style */}
               <div className="w-12 h-12 bg-[#7b2fbe]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#b5cc00]/10 transition-colors duration-300">
@@ -226,17 +210,13 @@ export default function WhyChooseUs() {
               <p className="text-[#0d0d0d]/60 text-sm leading-relaxed">
                 {item.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Bottom CTA / Trust Badges - matching projects section CTA style */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 text-center"
+        <div 
+          className="mt-16 text-center animate-in fade-in slide-in-from-bottom-8 duration-500 delay-500"
         >
           <div className="bg-[#f8f9fa] rounded-3xl p-6 md:p-8 max-w-4xl mx-auto">
             <div className="flex flex-wrap justify-center gap-3">
@@ -251,7 +231,7 @@ export default function WhyChooseUs() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <style jsx>{`

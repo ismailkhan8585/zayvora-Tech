@@ -1,7 +1,7 @@
 
 'use client'
 
-import { motion } from 'framer-motion'
+
 import { useState, useRef } from 'react'
 import Image from 'next/image'
 
@@ -119,12 +119,8 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
         
 
         {/* Reviews Grid Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center mb-8"
+        <div 
+          className="text-center mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
         >
           <h3 className="text-2xl md:text-3xl font-bold text-[#3A3A3A] mb-3">
             What Our <span className="text-[#8C52FF]">Clients Say</span>
@@ -132,21 +128,16 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
           <p className="text-base text-[#3A3A3A]/70 max-w-2xl mx-auto">
             Real feedback from businesses we've helped transform
           </p>
-        </motion.div>
+        </div>
 
         {/* Grid Layout - Enhanced with hover effects */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {displayReviews.map((review, index) => (
-            <motion.div
+            <div
               key={review.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              onHoverStart={() => setHoveredIndex(index)}
-              onHoverEnd={() => setHoveredIndex(null)}
-              className="h-full"
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className="h-full hover:-translate-y-2 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-8"
             >
               <div className={`bg-[#f8f9fa] rounded-2xl transition-all duration-300 p-5 h-full border border-gray-200 ${hoveredIndex === index ? 'border-[#b5cc00]' : ''}`} style={{ maxWidth: '360px', margin: '0 auto' }}>
                 {/* Quote Icon */}
@@ -178,7 +169,6 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
                       width={48}
                       height={48}
                       className="rounded-full object-cover"
-                      unoptimized
                     />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#8C52FF] to-[#A2B52A] flex items-center justify-center">
@@ -197,17 +187,13 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Bottom CTA Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 text-center"
+        <div 
+          className="mt-16 text-center animate-in fade-in slide-in-from-bottom-8 duration-500 delay-500"
         >
           <div className="bg-gradient-to-r from-[#8C52FF]/10 to-[#A2B52A]/10 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/20">
             <h4 className="text-2xl md:text-3xl font-bold text-[#3A3A3A] mb-3">
@@ -216,15 +202,13 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
             <p className="text-base md:text-lg text-[#3A3A3A]/70 mb-6 max-w-2xl mx-auto">
               Experience the Zayvora difference and transform your business today
             </p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-[#8C52FF] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#A2B52A]"
+            <button
+              className="px-8 py-3 bg-[#8C52FF] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#A2B52A] hover:scale-105 active:scale-95"
             >
               Start Your Project
-            </motion.button>
+            </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <style jsx>{`

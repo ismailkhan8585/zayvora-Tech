@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
+
 
 interface Stats {
   totalMessages: number
@@ -150,29 +150,19 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Page Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
+      <div className="animate-in fade-in slide-in-from-top-4 duration-500">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Dashboard</h1>
         <p className="text-sm sm:text-base text-gray-600">Welcome back, {session?.user?.name || 'Admin'}!</p>
-      </motion.div>
+      </div>
 
       {/* Stats Grid */}
-      <motion.div
-        className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, staggerChildren: 0.1 }}
+      <div
+        className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 animate-in fade-in duration-500"
       >
         {statCards.map((card, index) => (
-          <motion.div
+          <div
             key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className={`${card.bgColor} rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6 border-2 border-[#0D1B3E]/20 hover:border-[#0D1B3E]/50 hover:shadow-xl transition-all duration-300`}
+            className={`${card.bgColor} rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6 border-2 border-[#0D1B3E]/20 hover:border-[#0D1B3E]/50 hover:-translate-y-1 hover:shadow-xl transition-all duration-300`}
           >
             <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-2 sm:gap-0">
               <div className="text-center sm:text-left w-full">
@@ -185,25 +175,19 @@ export default function AdminDashboard() {
                 <i className={`fas ${card.icon}`}></i>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Quick Actions */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-      >
+      <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">Quick Actions</h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           {quickActions.map((action, index) => (
-            <motion.button
+            <button
               key={index}
               onClick={() => router.push(action.link)}
-              whileHover={{ translateY: -5 }}
-              whileTap={{ scale: 0.98 }}
-              className={`bg-gradient-to-br ${action.color} text-white rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 group text-left flex flex-col`}
+              className={`bg-gradient-to-br ${action.color} text-white rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1 active:scale-95 transition-all duration-300 group text-left flex flex-col`}
             >
               <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-white/20 flex items-center justify-center text-xl sm:text-2xl mb-2 sm:mb-4 group-hover:scale-110 transition-transform duration-300`}>
                 <i className={`fas ${action.icon}`}></i>
@@ -213,17 +197,14 @@ export default function AdminDashboard() {
               <div className="mt-auto flex items-center text-xs sm:text-sm font-semibold group-hover:translate-x-2 transition-transform duration-300">
                 <i className="fas fa-arrow-right"></i>
               </div>
-            </motion.button>
+            </button>
           ))}
         </div>
-      </motion.div>
+      </div>
 
       {/* Info Cards */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6"
+      <div
+        className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
       >
         {/* Pending Messages Alert */}
         {stats.pendingMessages > 0 && (
@@ -267,7 +248,7 @@ export default function AdminDashboard() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   )
 }

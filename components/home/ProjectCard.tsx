@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 
 interface Project {
   id: string
@@ -31,12 +30,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <Link href={`/projects/${project.id}`} className="block">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="group/card relative h-[320px] rounded-xl overflow-hidden transition-all duration-500 cursor-pointer"
-      >
+      <div className="group/card relative h-[320px] rounded-xl overflow-hidden transition-all duration-500 cursor-pointer">
         {/* Full Background Image */}
         {project.imageUrl && !imageError ? (
           <>
@@ -46,7 +40,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               fill
               className="object-cover transition-transform duration-700 group-hover/card:scale-110"
               onError={() => setImageError(true)}
-              unoptimized
             />
             {/* Dark gradient overlay for text readability */}
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40 group-hover/card:via-black/80 transition-all duration-500"></div>
@@ -80,7 +73,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                       alt={project.clientName || 'Client'}
                       fill
                       className="object-contain p-1"
-                      unoptimized
                     />
                   ) : (
                     <span className="text-sm font-bold text-[#7b2fbe]">
@@ -130,7 +122,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </Link>
   )
 }

@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { uploadToCloudinary } from '@/lib/cloudinary-upload'
 
 export async function PUT(request: NextRequest, context: any) {
   const session = await getServerSession(authOptions)
@@ -11,32 +10,15 @@ export async function PUT(request: NextRequest, context: any) {
   }
 
   try {
-    const formData = await request.formData()
     const params = await Promise.resolve(context?.params)
     const id = params?.id as string
-
-    const title = formData.get('title') as string
-    const arabicTitle = formData.get('arabicTitle') as string
-    const description = formData.get('description') as string
-    const active = formData.get('active') === 'true'
-    const order = parseInt((formData.get('order') as string) || '0', 10)
-    const image = formData.get('image') as File
-
-    let imageUrl: string | undefined = undefined
-
-    if (image) {
-      const bytes = await image.arrayBuffer()
-      const buffer = Buffer.from(bytes)
-      imageUrl = await uploadToCloudinary(buffer, 'saudiscraptrader/hero', image.type || 'image/png')
-    }
+    const body = await request.json()
+    const { title, subtitle, description, active, order, imageUrl } = body
 
     const data: any = {
       title,
-      arabicTitle,
+      subtitle,
       description,
-      // Keep buttons as defaults (WhatsApp / Contact us) - do not accept custom buttons from admin
-      buttonText: null,
-      buttonLink: null,
       active,
       order,
     }

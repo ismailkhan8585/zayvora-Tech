@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import ProjectForm from '@/components/admin/ProjectForm'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 import Image from 'next/image'
 
 interface Project {
@@ -27,37 +27,51 @@ export default function ProjectsPage() {
   const [showForm, setShowForm] = useState(false)
   const router = useRouter()
 
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
+
   useEffect(() => {
     fetchProjects()
   }, [])
 
   const fetchProjects = async () => {
+    const loadingId = showLoading('Fetching projects...')
     try {
       const res = await fetch('/api/admin/projects')
+      if (!res.ok) throw new Error('Failed to load projects')
       const data = await res.json()
       setProjects(Array.isArray(data) ? data : [])
     } catch (error) {
-      toast.error('Failed to fetch projects')
+      showError('Failed to fetch projects')
       setProjects([])
+    } finally {
+      dismiss(loadingId)
     }
   }
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this project?')) return
+    const loadingId = showLoading('Deleting project...')
     
     try {
       const res = await fetch(`/api/admin/projects/${id}`, {
         method: 'DELETE'
       })
       
+      const data = await res.json()
+      
       if (res.ok) {
-        toast.success('Project deleted successfully')
+        success('Project deleted successfully')
         fetchProjects()
       } else {
-        toast.error('Failed to delete project')
+        const errorMsg = data.details || data.error || 'Failed to delete project'
+        console.error('Delete error:', data)
+        showError(errorMsg)
       }
     } catch (error) {
-      toast.error('Failed to delete project')
+      console.error('Delete error:', error)
+      showError('Failed to delete project')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -116,7 +130,6 @@ export default function ProjectsPage() {
                     alt={project.title}
                     fill
                     className="object-cover"
-                    unoptimized
                   />
                   {project.featured && (
                     <div className="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full font-semibold">

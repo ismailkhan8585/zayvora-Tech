@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone, ChevronRight } from 'lucide-react';
 
@@ -41,12 +40,7 @@ export default function Footer() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Company Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-gradient-to-br from-[#b5cc00] to-[#7b2fbe] rounded-xl flex items-center justify-center">
                 <Image
@@ -65,29 +59,22 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {socialLinks.map((item, index) => (
-                <motion.a
+                <a
                   key={index}
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
                   className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#b5cc00] hover:text-[#371c52] transition-colors"
                   aria-label={item.label}
                 >
                   <item.icon className="w-4 h-4" />
-                </motion.a>
+                </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
+          <div>
             <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Quick Links</h3>
             <ul className="space-y-3">
               {footerLinks.map((item) => (
@@ -102,15 +89,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Services */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
+          <div>
             <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Our Services</h3>
             <ul className="space-y-3">
               {serviceLinks.map((item, index) => (
@@ -125,15 +107,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          <div>
             <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Contact Info</h3>
             <ul className="space-y-3">
               {contactInfo.map((item, index) => (
@@ -151,25 +128,19 @@ export default function Footer() {
             </ul>
             
             {/* CTA Button */}
-            <motion.a
+            <a
               href="/contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               className="inline-flex items-center mt-6 px-5 py-2.5 bg-gradient-to-r from-[#b5cc00] to-[#7b2fbe] text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 text-sm"
             >
               <span>Get a Quote</span>
               <ChevronRight className="w-4 h-4 ml-2" />
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
         </div>
 
         {/* Bottom Bar */}
-        <motion.div 
+        <div 
           className="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
         >
           <p className="text-white/40 text-sm">
             &copy; {currentYear} Zayvora Tech. All rights reserved.
@@ -190,7 +161,7 @@ export default function Footer() {
           <p className="text-white/40 text-sm">
             Powered by <span className="text-[#b5cc00]">Zayvora TalentSphere</span>
           </p>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

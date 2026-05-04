@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 import ServiceForm from '@/components/admin/ServiceForm'
 import Image from 'next/image'
 
@@ -23,23 +23,30 @@ export default function ServicesPage() {
   const [showForm, setShowForm] = useState(false)
   const router = useRouter()
 
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
+
   useEffect(() => {
     fetchServices()
   }, [])
 
   const fetchServices = async () => {
+    const loadingId = showLoading('Loading services...')
     try {
       const res = await fetch('/api/admin/services')
+      if (!res.ok) throw new Error('Failed to load services')
       const data = await res.json()
       setServices(Array.isArray(data) ? data : [])
     } catch (error) {
-      toast.error('Failed to fetch services')
+      showError('Failed to fetch services')
       setServices([])
+    } finally {
+      dismiss(loadingId)
     }
   }
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this service?')) return
+    const loadingId = showLoading('Deleting service...')
     
     try {
       const res = await fetch(`/api/admin/services/${id}`, {
@@ -47,13 +54,15 @@ export default function ServicesPage() {
       })
       
       if (res.ok) {
-        toast.success('Service deleted successfully')
+        success('Service deleted successfully')
         fetchServices()
       } else {
-        toast.error('Failed to delete service')
+        showError('Failed to delete service')
       }
     } catch (error) {
-      toast.error('Failed to delete service')
+      showError('Failed to delete service')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -112,7 +121,6 @@ export default function ServicesPage() {
                     alt={service.title}
                     fill
                     className="object-cover"
-                    unoptimized
                   />
                 </div>
               )}

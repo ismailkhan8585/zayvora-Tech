@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -95,11 +95,11 @@ const Navbar = () => {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? (
-            <XMarkIcon
+            <X
               className={`w-8 h-8 ${scrolled ? "text-[#0b1c34]" : "text-white"}`}
             />
           ) : (
-            <Bars3Icon
+            <Menu
               className={`w-8 h-8 ${scrolled ? "text-[#0D1B3E]" : "text-white"}`}
             />
           )}

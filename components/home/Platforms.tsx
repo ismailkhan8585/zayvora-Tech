@@ -254,7 +254,6 @@
 
 'use client'
 
-import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
 const platformGroups = [
@@ -339,57 +338,34 @@ const PlatformsSection = () => {
   return (
     <section className="relative py-16 md:py-24 lg:py-28 bg-white/10 backdrop-blur-sm overflow-hidden">
       {/* Background bubbles with brand colors */}
-      <div className="absolute top-20 left-20 w-64 h-64 bg-[#b5cc00]/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 right-20 w-80 h-80 bg-[#7b2fbe]/10 rounded-full blur-3xl animate-pulse-slower"></div>
-      <div className="absolute top-1/2 left-1/3 w-48 h-48 bg-[#b5cc00]/10 rounded-full blur-2xl animate-float"></div>
-      <div className="absolute bottom-40 left-20 w-56 h-56 bg-[#7b2fbe]/10 rounded-full blur-2xl animate-float-delayed"></div>
+      <div className="absolute top-20 left-20 w-64 h-64 bg-[#b5cc00]/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 right-20 w-80 h-80 bg-[#7b2fbe]/10 rounded-full blur-3xl"></div>
+      <div className="absolute top-1/2 left-1/3 w-48 h-48 bg-[#b5cc00]/10 rounded-full blur-2xl"></div>
+      <div className="absolute bottom-40 left-20 w-56 h-56 bg-[#7b2fbe]/10 rounded-full blur-2xl"></div>
       
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#b5cc00]/10 rounded-full -ml-48 -mt-48 blur-3xl"></div>
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7b2fbe]/10 rounded-full -mr-48 -mb-48 blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Intro */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
-        >
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4"
-          >
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4">
             Platforms <span className="text-[#b5cc00] relative inline-block">We Work On
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#b5cc00]/30 rounded-full"></span>
             </span>
-          </motion.h2>
+          </h2>
           
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed"
-          >
+          <p className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed">
             We master over 50+ platforms across e-commerce, social media, advertising, 
             development, and business tools to deliver comprehensive digital solutions.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Platform Cards - Square Shape with Grid Tags */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {platformGroups.map((group, groupIndex) => (
-            <motion.div
+            <div
               key={groupIndex}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
-              whileHover={{ y: -3 }}
               className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col h-full"
             >
               {/* Card Header */}
@@ -415,18 +391,12 @@ const PlatformsSection = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Stats Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 text-center"
-        >
+        <div className="mt-16 text-center">
           <div className="bg-gradient-to-r from-[#b5cc00]/10 via-white to-[#7b2fbe]/10 rounded-2xl p-6 md:p-8 max-w-4xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
@@ -447,50 +417,8 @@ const PlatformsSection = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-
-      <style jsx>{`
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.6; transform: scale(1.1); }
-        }
-
-        @keyframes pulse-slower {
-          0%, 100% { opacity: 0.2; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.2); }
-        }
-
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          25% { transform: translateY(-15px) translateX(10px); }
-          50% { transform: translateY(10px) translateX(-10px); }
-          75% { transform: translateY(-5px) translateX(15px); }
-        }
-
-        @keyframes float-delayed {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          25% { transform: translateY(15px) translateX(-10px); }
-          50% { transform: translateY(-10px) translateX(10px); }
-          75% { transform: translateY(5px) translateX(-15px); }
-        }
-
-        .animate-pulse-slow {
-          animation: pulse-slow 6s ease-in-out infinite;
-        }
-
-        .animate-pulse-slower {
-          animation: pulse-slower 7s ease-in-out infinite;
-        }
-
-        .animate-float {
-          animation: float 12s ease-in-out infinite;
-        }
-
-        .animate-float-delayed {
-          animation: float-delayed 14s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   )
 }

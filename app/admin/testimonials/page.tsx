@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 
 interface Testimonial {
   id: string
@@ -22,6 +22,7 @@ export default function TestimonialsPage() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const { success, error: showError } = useNotification()
   const [formData, setFormData] = useState({
     name: '',
     role: '',
@@ -67,12 +68,12 @@ export default function TestimonialsPage() {
       if (res.ok) {
         const data = await res.json()
         setFormData(prev => ({ ...prev, imageUrl: data.url }))
-        toast.success('Image uploaded!')
+        success('Image uploaded!')
       } else {
-        toast.error('Failed to upload image')
+        showError('Failed to upload image')
       }
     } catch (error) {
-      toast.error('Error uploading image')
+      showError('Error uploading image')
     } finally {
       setUploading(false)
     }
@@ -94,7 +95,7 @@ export default function TestimonialsPage() {
       })
 
       if (res.ok) {
-        toast.success(editingId ? 'Review updated!' : 'Review added!')
+        success(editingId ? 'Review updated!' : 'Review added!')
         setShowForm(false)
         setEditingId(null)
         setFormData({
@@ -108,10 +109,10 @@ export default function TestimonialsPage() {
         })
         fetchTestimonials()
       } else {
-        toast.error('Failed to save review')
+        showError('Failed to save review')
       }
     } catch (error) {
-      toast.error('An error occurred')
+      showError('An error occurred')
     }
   }
 
@@ -124,13 +125,13 @@ export default function TestimonialsPage() {
       })
 
       if (res.ok) {
-        toast.success('Review deleted!')
+        success('Review deleted!')
         fetchTestimonials()
       } else {
-        toast.error('Failed to delete review')
+        showError('Failed to delete review')
       }
     } catch (error) {
-      toast.error('An error occurred')
+      showError('An error occurred')
     }
   }
 

@@ -1,17 +1,37 @@
+import dynamic from 'next/dynamic'
 import { prisma } from '@/lib/prisma'
 import HeroSection from '@/components/home/HeroSection'
-import WhyChooseUs from '@/components/home/WhyChooseUs'
-import AboutSection from '@/components/home/About'
-import ServicesSection from '@/components/home/ServicesSection'
-import PricingSection from '@/components/home/PricingSection'
-import ProjectsSection from '@/components/home/ProjectsSection'
-import ReviewsSection from '@/components/home/ReviewsSection'
-import ContactSection from '@/components/home/ContactSection'
 import { SectionSeparator } from '@/components/home/ScrollReveal'
-import PlatformsSection from '@/components/home/Platforms'
-import GlobalReachSection from '@/components/home/GlobalReachSection'
 
-export const dynamic = 'force-dynamic'
+const AboutSection = dynamic(() => import('@/components/home/About'), {
+  loading: () => <div className="min-h-[240px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const PlatformsSection = dynamic(() => import('@/components/home/Platforms'), {
+  loading: () => <div className="min-h-[240px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const GlobalReachSection = dynamic(() => import('@/components/home/GlobalReachSection'), {
+  loading: () => <div className="min-h-[240px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const ServicesSection = dynamic(() => import('@/components/home/ServicesSection'), {
+  loading: () => <div className="min-h-[320px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const WhyChooseUs = dynamic(() => import('@/components/home/WhyChooseUs'), {
+  loading: () => <div className="min-h-[320px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const PricingSection = dynamic(() => import('@/components/home/PricingSection'), {
+  loading: () => <div className="min-h-[320px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+const ContactSection = dynamic(() => import('@/components/home/ContactSection'), {
+  loading: () => <div className="min-h-[320px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
+export const revalidate = 60
 
 // Default IT services
 const defaultServices = [

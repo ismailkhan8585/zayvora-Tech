@@ -1,7 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useRef, ReactNode } from 'react'
+import { useEffect, useRef, useState, ReactNode } from 'react'
 
 interface ScrollRevealProps {
   children: ReactNode
@@ -14,31 +13,47 @@ export default function ScrollReveal({
   delay = 0,
   direction = 'up'
 }: ScrollRevealProps) {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
 
-  const directions = {
-    up: { y: 60, x: 0 },
-    down: { y: -60, x: 0 },
-    left: { x: 60, y: 0 },
-    right: { x: -60, y: 0 },
-    none: { x: 0, y: 0 }
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.unobserve(entry.target)
+        }
+      },
+      {
+        threshold: 0.2,
+      }
+    )
+
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
+  const baseClasses = "transition-all duration-700 ease-out"
+  
+  const directionClasses = {
+    up: "translate-y-[60px]",
+    down: "-translate-y-[60px]",
+    left: "translate-x-[60px]",
+    right: "-translate-x-[60px]",
+    none: "translate-x-0 translate-y-0"
   }
 
+  const hiddenClasses = `opacity-0 ${directionClasses[direction]}`
+  const visibleClasses = "opacity-100 translate-x-0 translate-y-0"
+
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, ...directions[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ 
-        duration: 0.7, 
-        delay, 
-        ease: [0.25, 0.46, 0.45, 0.94]
-      }}
-      className="overflow-hidden"
+      className={`${baseClasses} ${isVisible ? visibleClasses : hiddenClasses} overflow-hidden`}
+      style={{ transitionDelay: `${delay}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 

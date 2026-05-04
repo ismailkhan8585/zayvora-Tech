@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 interface Props {
   params: Promise<{ id: string }>
@@ -58,7 +58,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                 fill
                 className="object-cover scale-105"
                 priority
-                unoptimized
               />
             )}
             {/* Gradient Overlay - Purple tint */}
@@ -203,7 +202,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                           alt={child.name}
                           fill
                           className="object-cover transition-transform duration-500 hover:scale-110"
-                          unoptimized
                         />
                         <div className="absolute inset-0 bg-black/30"></div>
                       </div>
@@ -301,7 +299,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                             alt={relatedService.title}
                             fill
                             className="object-cover transition-transform duration-500 group-hover:scale-110"
-                            unoptimized
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">

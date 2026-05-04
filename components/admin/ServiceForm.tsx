@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+import { uploadImage } from '@/lib/cloudinary-frontend'
+
 import Image from 'next/image'
 
 interface ServiceFormProps {
@@ -29,8 +30,10 @@ const ICONS = [
 export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFormProps) {
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(service?.imageUrl || '')
+  const [imageUrl, setImageUrl] = useState(service?.imageUrl || '')
   const [dragActive, setDragActive] = useState(false)
   const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm()
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
   // Keep a reference to the file input register so we can call its onChange
   const imageRegister = register('image') as any
 
@@ -43,6 +46,7 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
       }
       reset(serviceWithFeaturesString)
       setImagePreview(service.imageUrl)
+      setImageUrl(service.imageUrl)
     }
   }, [service, reset])
 
@@ -50,38 +54,23 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
     setLoading(true)
     
     try {
-      const formData = new FormData()
-      formData.append('title', data.title)
-      formData.append('description', data.description)
-      if (data.shortDescription) {
-        formData.append('shortDescription', data.shortDescription)
+      // Convert comma-separated features to array
+      let featuresArray: string[] = []
+      if (Array.isArray(data.features)) {
+        featuresArray = data.features as string[]
+      } else if (typeof data.features === 'string') {
+        featuresArray = data.features.split(',').map((f: string) => f.trim()).filter((f: string) => f)
       }
-      // Add icon and features
-      if (data.icon) {
-        formData.append('icon', data.icon)
-      }
-      if (data.features) {
-        // Convert comma-separated features to array (handle both string and array formats)
-        let featuresArray: string[] = []
-        if (Array.isArray(data.features)) {
-          featuresArray = data.features as string[]
-        } else if (typeof data.features === 'string') {
-          featuresArray = data.features.split(',').map((f: string) => f.trim()).filter((f: string) => f)
-        }
-        featuresArray.forEach((feature: string) => {
-          formData.append('features', feature)
-        })
-      }
-      formData.append('active', data.active)
-      formData.append('order', data.order || '0')
-      
-      // Debug: log what image data looks like
-      console.log('Form submit - data.image:', data.image)
-      console.log('Form submit - data.image[0]:', data.image ? data.image[0] : undefined)
-      
-      if (data.image && data.image[0]) {
-        formData.append('image', data.image[0])
-        console.log('Appending image:', data.image[0].name, data.image[0].size)
+
+      const payload = {
+        title: data.title,
+        description: data.description,
+        shortDescription: data.shortDescription || '',
+        icon: data.icon || null,
+        features: featuresArray,
+        active: data.active,
+        order: data.order || 0,
+        imageUrl: imageUrl || null
       }
 
       const url = service 
@@ -92,41 +81,39 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
 
       const res = await fetch(url, {
         method,
-        body: formData,
-        credentials: 'include'
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       })
 
       if (res.ok) {
-        toast.success(service ? 'Service updated!' : 'Service created!')
+        success(service ? 'Service updated!' : 'Service created!')
         onSuccess()
       } else {
-        // Try to get error details from response
-        let errorMessage = 'Failed to save service'
-        try {
-          const errorData = await res.json()
-          errorMessage = errorData.error || errorData.details || errorMessage
-          console.error('Service save error:', errorData)
-        } catch {
-          console.error('Service save failed with status:', res.status)
-        }
-        throw new Error(errorMessage)
+        throw new Error('Failed to save service')
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to save service')
+      showError('Failed to save service')
       console.error(error)
     } finally {
       setLoading(false)
     }
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string)
+      const loadingId = showLoading('Uploading image...')
+      try {
+        const url = await uploadImage(file, 'zayvora/services')
+        setImageUrl(url)
+        setImagePreview(URL.createObjectURL(file))
+        success('Image uploaded successfully')
+      } catch (error) {
+        showError('Failed to upload image')
+        console.error(error)
+      } finally {
+        dismiss(loadingId)
       }
-      reader.readAsDataURL(file)
     }
   }
 
@@ -140,29 +127,32 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
     }
   }
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setDragActive(false)
     
     const files = e.dataTransfer?.files
     if (files && files[0]) {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string)
+      const file = files[0]
+      const loadingId = showLoading('Uploading image...')
+      try {
+        const url = await uploadImage(file, 'zayvora/services')
+        setImageUrl(url)
+        setImagePreview(URL.createObjectURL(file))
+        success('Image uploaded successfully')
+      } catch (error) {
+        showError('Failed to upload image')
+        console.error(error)
+      } finally {
+        dismiss(loadingId)
       }
-      reader.readAsDataURL(files[0])
-      // store the dropped files into react-hook-form so they will be submitted
-      setValue('image', files)
     }
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+    <div
+      className="bg-white rounded-xl shadow-lg overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-8">
         <h2 className="text-3xl font-bold flex items-center">
@@ -175,11 +165,7 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {/* English and Arabic Titles */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-left-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-heading mr-2 text-primary"></i>
                 Service Title *
@@ -197,13 +183,9 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                   {errors.title.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-heading mr-2 text-primary"></i>
                 Short Description
@@ -213,15 +195,11 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="Brief summary (optional)"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Icon Selection with Upload Option */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-icon mr-2 text-primary"></i>
               Service Icon
@@ -255,14 +233,10 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 ))}
               </select>
             </div>
-          </motion.div>
+          </div>
 
           {/* Features */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-list mr-2 text-primary"></i>
               Features
@@ -275,14 +249,10 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
               defaultValue={service?.features ? service.features.join(', ') : ''}
             />
             <p className="text-xs text-gray-500 mt-1">Separate features with commas</p>
-          </motion.div>
+          </div>
 
           {/* Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-align-left mr-2 text-secondary"></i>
               Description *
@@ -301,15 +271,11 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 {errors.description.message as string}
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* Order */}
           <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-sort-numeric-up mr-2 text-primary"></i>
                 Display Order
@@ -320,15 +286,11 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="0"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Image Upload */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
             <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-image mr-2 text-primary"></i>
               Service Image
@@ -379,14 +341,11 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Active Checkbox */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+          <div
+            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700"
           >
             <input
               type="checkbox"
@@ -399,14 +358,11 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
               <i className="fas fa-check-circle mr-2 text-secondary text-lg"></i>
               <span className="font-semibold text-gray-700">Active / Visible</span>
             </label>
-          </motion.div>
+          </div>
 
           {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="flex justify-end space-x-4 pt-6 border-t"
+          <div
+            className="flex justify-end space-x-4 pt-6 border-t animate-in fade-in slide-in-from-bottom-4 duration-500 delay-1000"
           >
             <button
               type="button"
@@ -434,10 +390,10 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         </form>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

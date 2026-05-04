@@ -3,7 +3,8 @@ import { Cairo, Roboto } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { Toaster } from 'react-hot-toast'
+import { NotificationProvider } from '@/context/NotificationContext'
+import { Notifications } from '@/components/ui/Notification'
 import { AuthProvider } from '@/components/providers/AuthProvider'
 import { Analytics } from "@vercel/analytics/next"
 
@@ -19,6 +20,7 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.zayvoratech.com'),
   title: 'Zayvora Tech | Innovative IT Solutions',
   description: 'Zayvora Tech is a leading IT company delivering innovative software solutions, web development, mobile apps, and digital transformation services. Transform your business with cutting-edge technology.',
   keywords: 'IT company, software development, web development, mobile apps, digital transformation, tech solutions, Zayvora Tech',
@@ -100,8 +102,10 @@ export default function RootLayout({
        </head>
       <body className="font-roboto">
         <AuthProvider>
-          <main>{children}</main>
-          <Toaster position="top-right" />
+          <NotificationProvider>
+            <main>{children}</main>
+            <Notifications />
+          </NotificationProvider>
         </AuthProvider>
         <Analytics />
       </body>

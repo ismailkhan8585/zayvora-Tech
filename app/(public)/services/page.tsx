@@ -1,8 +1,8 @@
+import { prisma } from '@/lib/prisma'
 import ServiceCard from '@/components/home/ServiceCard'
 import HeroNew from '@/components/home/HeroNew'
-import Link from 'next/link'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 // Default IT services
 const defaultServices = [
@@ -56,22 +56,19 @@ const defaultServices = [
   },
 ]
 
-async function getServices() {
-  try {
-    const res = await fetch(`${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/api/admin/services`, {
-      cache: 'no-store'
-    })
-    if (!res.ok) throw new Error('Failed to fetch services')
-    return await res.json()
-  } catch (error) {
-    console.error('Error fetching services:', error)
-    return []
-  }
-}
-
 export default async function ServicesPage() {
-  const dbServices = await getServices()
-  const displayServices = dbServices.length > 0 ? dbServices : defaultServices
+  let displayServices = defaultServices
+
+  try {
+    const services = await prisma.service.findMany({
+      where: { active: true },
+      orderBy: { order: 'asc' }
+    })
+    displayServices = services && services.length > 0 ? services : defaultServices
+  } catch (error) {
+    console.error('ServicesPage: Prisma query failed, using default service data', error)
+    displayServices = defaultServices
+  }
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden">

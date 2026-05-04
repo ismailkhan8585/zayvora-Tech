@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { toast } from 'react-hot-toast'
+import { useState, useEffect, type FormEvent } from 'react'
+import { useNotification } from '@/context/NotificationContext'
 
 interface HeroSlide {
   id: string
@@ -24,19 +24,26 @@ export default function HeroPage() {
     fetchSlides()
   }, [])
 
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
+
   const fetchSlides = async () => {
+    const loadingId = showLoading('Loading slides...')
     try {
       const res = await fetch('/api/admin/hero-slides')
+      if (!res.ok) throw new Error('Failed to load slides')
       const data = await res.json()
       setSlides(Array.isArray(data) ? data : [])
     } catch (error) {
-      toast.error('Failed to fetch slides')
+      showError('Failed to fetch slides')
       setSlides([])
+    } finally {
+      dismiss(loadingId)
     }
   }
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this slide?')) return
+    const loadingId = showLoading('Deleting slide...')
     
     try {
       const res = await fetch(`/api/admin/hero-slides/${id}`, {
@@ -44,13 +51,15 @@ export default function HeroPage() {
       })
       
       if (res.ok) {
-        toast.success('Slide deleted successfully')
+        success('Slide deleted successfully')
         fetchSlides()
       } else {
-        toast.error('Failed to delete slide')
+        showError('Failed to delete slide')
       }
     } catch (error) {
-      toast.error('Failed to delete slide')
+      showError('Failed to delete slide')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -66,6 +75,7 @@ export default function HeroPage() {
   }
 
   const handleOrderChange = async (id: string, newOrder: number) => {
+    const loadingId = showLoading('Updating order...')
     try {
       const res = await fetch(`/api/admin/hero-slides/${id}`, {
         method: 'PATCH',
@@ -75,9 +85,13 @@ export default function HeroPage() {
       
       if (res.ok) {
         fetchSlides()
+      } else {
+        showError('Failed to update order')
       }
     } catch (error) {
-      toast.error('Failed to update order')
+      showError('Failed to update order')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -185,6 +199,7 @@ export default function HeroPage() {
 function HeroSlideForm({ slide, onSuccess, onCancel }: { slide: HeroSlide | null, onSuccess: () => void, onCancel: () => void }) {
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(slide?.imageUrl || '')
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
   const [formData, setFormData] = useState({
     title: slide?.title || '',
     arabicTitle: slide?.arabicTitle || '',
@@ -193,9 +208,10 @@ function HeroSlideForm({ slide, onSuccess, onCancel }: { slide: HeroSlide | null
     order: slide?.order || 0
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    const loadingId = showLoading(slide ? 'Updating slide...' : 'Saving slide...')
     
     try {
       const data = new FormData()
@@ -223,15 +239,16 @@ function HeroSlideForm({ slide, onSuccess, onCancel }: { slide: HeroSlide | null
       })
 
       if (res.ok) {
-        toast.success(slide ? 'Slide updated!' : 'Slide created!')
+        success(slide ? 'Slide updated!' : 'Slide created!')
         onSuccess()
       } else {
         throw new Error('Failed to save slide')
       }
     } catch (error) {
-      toast.error('Failed to save slide')
+      showError('Failed to save slide')
     } finally {
       setLoading(false)
+      dismiss(loadingId)
     }
   }
 

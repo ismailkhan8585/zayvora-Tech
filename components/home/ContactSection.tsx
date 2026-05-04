@@ -2,8 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 
 export default function ContactSection() {
   const [loading, setLoading] = useState(false)
@@ -15,7 +14,7 @@ export default function ContactSection() {
     service: '',
     message: '',
   })
-  const [hoveredField, setHoveredField] = useState<string | null>(null)
+  const { success, error: showError } = useNotification()
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -34,7 +33,7 @@ export default function ContactSection() {
       })
 
       if (res.ok) {
-        toast.success('Message sent successfully! We\'ll get back to you soon.')
+        success('Message sent successfully! We\'ll get back to you soon.')
         setFormData({
           name: '',
           email: '',
@@ -44,10 +43,10 @@ export default function ContactSection() {
           message: '',
         })
       } else {
-        toast.error('Failed to send message. Please try again.')
+        showError('Failed to send message. Please try again.')
       }
     } catch (error) {
-      toast.error('An error occurred. Please try again.')
+      showError('An error occurred. Please try again.')
       console.error('Contact form error:', error)
     } finally {
       setLoading(false)
@@ -108,10 +107,10 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-16 md:py-24 lg:py-28 bg-white/10 backdrop-blur-sm relative overflow-hidden">
       {/* Enhanced background bubbles with brand colors - more visible */}
-      <div className="absolute top-20 right-20 w-64 h-64 bg-[#A376FF]/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#8C52FF]/10 rounded-full blur-3xl animate-pulse-slower"></div>
-      <div className="absolute top-40 left-40 w-48 h-48 bg-[#A2B52A]/10 rounded-full blur-2xl animate-float"></div>
-      <div className="absolute bottom-40 right-40 w-56 h-56 bg-[#A376FF]/10 rounded-full blur-2xl animate-float-delayed"></div>
+      <div className="absolute top-20 right-20 w-64 h-64 bg-[#A376FF]/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#8C52FF]/10 rounded-full blur-3xl"></div>
+      <div className="absolute top-40 left-40 w-48 h-48 bg-[#A2B52A]/10 rounded-full blur-2xl"></div>
+      <div className="absolute bottom-40 right-40 w-56 h-56 bg-[#A376FF]/10 rounded-full blur-2xl"></div>
       
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#A376FF]/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
@@ -119,51 +118,27 @@ export default function ContactSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Intro - Enhanced with more professional content */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
-        >
-         
+        <div className="text-center mb-12 md:mb-16">
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-4"
-          >
+          
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-4">
             Let's <span className="text-[#A2B52A] relative inline-block">Connect
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#A2B52A]/30 rounded-full"></span>
             </span>
-          </motion.h2>
+          </h2>
           
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-[#3A3A3A]/80 max-w-3xl mx-auto leading-relaxed"
-          >
+          <p className="text-lg md:text-xl text-[#3A3A3A]/80 max-w-3xl mx-auto leading-relaxed">
             Ready to transform your business with innovative IT solutions? 
             Reach out to us today and let's discuss how we can help you achieve your goals.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
       
 
         {/* Main Contact Area - Form and Business Hours */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Form - Takes 2 columns */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="lg:col-span-2"
-          >
+          <div className="lg:col-span-2">
             <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-[#8C52FF]/20 p-6 md:p-8">
               <h3 className="text-2xl font-bold text-[#3A3A3A] mb-6">
                 Send Us a Message
@@ -172,11 +147,7 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* Name */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    onHoverStart={() => setHoveredField('name')}
-                    onHoverEnd={() => setHoveredField(null)}
-                  >
+                  <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                       Full Name <span className="text-[#8C52FF]">*</span>
                     </label>
@@ -187,19 +158,13 @@ export default function ContactSection() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50 ${
-                        hoveredField === 'name' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                      }`}
+                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
                       placeholder="John Doe"
                     />
-                  </motion.div>
+                  </div>
 
                   {/* Email */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    onHoverStart={() => setHoveredField('email')}
-                    onHoverEnd={() => setHoveredField(null)}
-                  >
+                  <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                       Email Address <span className="text-[#8C52FF]">*</span>
                     </label>
@@ -210,21 +175,15 @@ export default function ContactSection() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50 ${
-                        hoveredField === 'email' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                      }`}
+                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
                       placeholder="john@company.com"
                     />
-                  </motion.div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* Phone */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    onHoverStart={() => setHoveredField('phone')}
-                    onHoverEnd={() => setHoveredField(null)}
-                  >
+                  <div>
                     <label htmlFor="phone" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                       Phone Number
                     </label>
@@ -234,19 +193,13 @@ export default function ContactSection() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50 ${
-                        hoveredField === 'phone' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                      }`}
+                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
                       placeholder="+92 300 1234567"
                     />
-                  </motion.div>
+                  </div>
 
                   {/* Company */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    onHoverStart={() => setHoveredField('company')}
-                    onHoverEnd={() => setHoveredField(null)}
-                  >
+                  <div>
                     <label htmlFor="company" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                       Company Name
                     </label>
@@ -256,20 +209,14 @@ export default function ContactSection() {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50 ${
-                        hoveredField === 'company' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                      }`}
+                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
                       placeholder="Your Company"
                     />
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Service Interested In */}
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  onHoverStart={() => setHoveredField('service')}
-                  onHoverEnd={() => setHoveredField(null)}
-                >
+                <div>
                   <label htmlFor="service" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                     Service Interested In
                   </label>
@@ -278,23 +225,17 @@ export default function ContactSection() {
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50 ${
-                      hoveredField === 'service' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                    }`}
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
                   >
                     <option value="">Select a service</option>
                     {serviceOptions.map(service => (
                       <option key={service} value={service}>{service}</option>
                     ))}
                   </select>
-                </motion.div>
+                </div>
 
                 {/* Message */}
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  onHoverStart={() => setHoveredField('message')}
-                  onHoverEnd={() => setHoveredField(null)}
-                >
+                <div>
                   <label htmlFor="message" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
                     Message <span className="text-[#8C52FF]">*</span>
                   </label>
@@ -305,19 +246,13 @@ export default function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     rows={5}
-                    className={`w-full px-4 py-3 border rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 resize-none bg-gray-50 ${
-                      hoveredField === 'message' ? 'border-[#8C52FF] shadow-md' : 'border-gray-200'
-                    }`}
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 resize-none bg-gray-50"
                     placeholder="Tell us about your project, requirements, or any questions you have..."
                   />
-                </motion.div>
+                </div>
 
                 {/* Submit Button */}
-                <motion.div 
-                  className="pt-4"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <div className="pt-4">
                   <button
                     type="submit"
                     disabled={loading}
@@ -335,19 +270,13 @@ export default function ContactSection() {
                       </>
                     )}
                   </button>
-                </motion.div>
+                </div>
               </form>
             </div>
-          </motion.div>
+          </div>
 
           {/* Business Hours & Additional Info */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="space-y-6"
-          >
+          <div className="space-y-6">
             {/* Business Hours */}
             <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-[#8C52FF]/20 p-6">
               <h3 className="text-xl font-bold text-[#3A3A3A] mb-4 flex items-center">
@@ -388,63 +317,20 @@ export default function ContactSection() {
             {/* Social Links */}
             <div className="flex justify-center gap-4">
               {['facebook-f', 'twitter', 'linkedin-in', 'instagram'].map((social, index) => (
-                <motion.a
+                <a
                   key={social}
                   href="#"
-                  whileHover={{ y: -3, scale: 1.1 }}
                   className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md hover:shadow-xl border border-[#8C52FF]/20 hover:border-[#8C52FF] transition-all duration-300 group"
                 >
                   <i className={`fab fa-${social} text-[#8C52FF] group-hover:text-[#A2B52A] transition-colors duration-300`}></i>
-                </motion.a>
+                </a>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         
       </div>
-
-      <style jsx>{`
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.6; transform: scale(1.1); }
-        }
-
-        @keyframes pulse-slower {
-          0%, 100% { opacity: 0.2; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.2); }
-        }
-
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          25% { transform: translateY(-15px) translateX(10px); }
-          50% { transform: translateY(10px) translateX(-10px); }
-          75% { transform: translateY(-5px) translateX(15px); }
-        }
-
-        @keyframes float-delayed {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          25% { transform: translateY(15px) translateX(-10px); }
-          50% { transform: translateY(-10px) translateX(10px); }
-          75% { transform: translateY(5px) translateX(-15px); }
-        }
-
-        .animate-pulse-slow {
-          animation: pulse-slow 6s ease-in-out infinite;
-        }
-
-        .animate-pulse-slower {
-          animation: pulse-slower 7s ease-in-out infinite;
-        }
-
-        .animate-float {
-          animation: float 12s ease-in-out infinite;
-        }
-
-        .animate-float-delayed {
-          animation: float-delayed 14s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   )
 }

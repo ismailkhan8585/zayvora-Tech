@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+import { uploadImage } from '@/lib/cloudinary-frontend'
+
 import Image from 'next/image'
 
 interface ProjectFormProps {
@@ -21,6 +22,7 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [selectedClientFile, setSelectedClientFile] = useState<File | null>(null)
   const { register, handleSubmit, reset, formState: { errors } } = useForm()
+  const { success, error: showError } = useNotification()
 
   useEffect(() => {
     if (project) {
@@ -37,29 +39,33 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
     setLoading(true)
     
     try {
-      const formData = new FormData()
-      formData.append('title', data.title)
-      formData.append('description', data.description)
-      formData.append('shortDescription', data.shortDescription || '')
-      formData.append('clientName', data.clientName || '')
-      formData.append('category', data.category)
-      formData.append('technology', data.technology || '')
-      formData.append('liveUrl', data.liveUrl || '')
-      formData.append('githubUrl', data.githubUrl || '')
-      formData.append('active', data.active ? 'on' : 'off')
-      formData.append('featured', data.featured ? 'on' : 'off')
-      formData.append('order', data.order || '0')
-      
-      if (data.image && data.image[0] && data.image[0].size > 0) {
-        formData.append('image', data.image[0])
-      } else if (selectedFile && selectedFile.size > 0) {
-        formData.append('image', selectedFile)
+      let imageUrl = project?.imageUrl || ''
+      let clientImageUrl = project?.clientImage || ''
+
+      // Upload main image if selected
+      if (selectedFile) {
+        imageUrl = await uploadImage(selectedFile, 'zayvora/projects')
       }
 
-      if (data.clientImage && data.clientImage[0] && data.clientImage[0].size > 0) {
-        formData.append('clientImage', data.clientImage[0])
-      } else if (selectedClientFile && selectedClientFile.size > 0) {
-        formData.append('clientImage', selectedClientFile)
+      // Upload client image if selected
+      if (selectedClientFile) {
+        clientImageUrl = await uploadImage(selectedClientFile, 'zayvora/projects/clients')
+      }
+
+      const payload = {
+        title: data.title,
+        description: data.description,
+        shortDescription: data.shortDescription || '',
+        clientName: data.clientName || '',
+        clientImage: clientImageUrl,
+        category: data.category,
+        technology: data.technology ? data.technology.split(',').map((t: string) => t.trim()) : [],
+        liveUrl: data.liveUrl || '',
+        githubUrl: data.githubUrl || '',
+        active: data.active ?? true,
+        featured: data.featured ?? false,
+        order: parseInt(data.order) || 0,
+        imageUrl
       }
 
       const url = project 
@@ -70,25 +76,28 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
 
       const res = await fetch(url, {
         method,
-        body: formData
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
       })
 
       if (res.ok) {
-        toast.success(project ? 'Project updated!' : 'Project created!')
+        success(project ? 'Project updated!' : 'Project created!')
         onSuccess()
       } else {
         const errorData = await res.json()
-        throw new Error(errorData.error || errorData.details || 'Failed to save project')
+        throw new Error(errorData.error || 'Failed to save project')
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to save project')
+      showError(error instanceof Error ? error.message : 'Failed to save project')
       console.error(error)
     } finally {
       setLoading(false)
     }
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
       setSelectedFile(file)
@@ -130,11 +139,8 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
   const buttonText = project ? 'Update Project' : 'Create Project'
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+    <div
+      className="bg-white rounded-xl shadow-lg overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-8">
         <h2 className="text-3xl font-bold flex items-center">
@@ -147,11 +153,7 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {/* Title and Client Name */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-left-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-heading mr-2 text-primary"></i>
                 Project Title *
@@ -169,13 +171,9 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                   {errors.title.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-user mr-2 text-primary"></i>
                 Client Name
@@ -185,13 +183,9 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="Client or company name"
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.15 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-4 duration-500 delay-75">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-user-circle mr-2 text-primary"></i>
                 Client Image
@@ -271,15 +265,11 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                   </div>
                 </div>
               )}
-            </motion.div>
+            </div>
           </div>
 
           {/* Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-align-left mr-2 text-primary"></i>
               Description *
@@ -298,14 +288,10 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 {errors.description.message as string}
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* Short Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-text-width mr-2 text-primary"></i>
               Short Description
@@ -316,15 +302,11 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
               className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 resize-none"
               placeholder="Brief summary for project cards (shown in homepage)"
             />
-          </motion.div>
+          </div>
 
           {/* Category and Technology */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-tags mr-2 text-primary"></i>
                 Category *
@@ -350,13 +332,9 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                   {errors.category.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-code mr-2 text-primary"></i>
                 Technologies
@@ -366,16 +344,12 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="React, Node.js, PostgreSQL (comma separated)"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Live URL and GitHub URL */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-globe mr-2 text-primary"></i>
                 Live URL
@@ -385,13 +359,9 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="https://example.com"
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fab fa-github mr-2 text-primary"></i>
                 GitHub URL
@@ -401,15 +371,11 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="https://github.com/user/project"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Order */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-sort-numeric-up mr-2 text-primary"></i>
               Display Order
@@ -420,14 +386,10 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
               className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
               placeholder="0"
             />
-          </motion.div>
+          </div>
 
           {/* Image Upload */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-600">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-image mr-2 text-primary"></i>
               Project Image
@@ -473,15 +435,12 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Checkboxes */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+            <div
+              className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700"
             >
               <input
                 type="checkbox"
@@ -494,13 +453,10 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 <i className="fas fa-star mr-2 text-primary text-lg"></i>
                 <span className="font-semibold text-gray-700">Featured Project</span>
               </label>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+            <div
+              className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-500 delay-800"
             >
               <input
                 type="checkbox"
@@ -513,15 +469,12 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 <i className="fas fa-check-circle mr-2 text-primary text-lg"></i>
                 <span className="font-semibold text-gray-700">Active / Visible</span>
               </label>
-            </motion.div>
+            </div>
           </div>
 
           {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="flex justify-end space-x-4 pt-6 border-t"
+          <div
+            className="flex justify-end space-x-4 pt-6 border-t animate-in fade-in slide-in-from-bottom-4 duration-500 delay-1000"
           >
             <button
               type="button"
@@ -549,10 +502,10 @@ export default function ProjectForm({ project, onSuccess, onCancel }: ProjectFor
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         </form>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

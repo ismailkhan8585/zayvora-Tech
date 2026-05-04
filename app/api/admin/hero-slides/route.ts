@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth"
 import { prisma } from '@/lib/prisma'
-import { uploadToCloudinary } from '@/lib/cloudinary-upload'
 
 export async function GET() {
   try {
@@ -31,33 +30,23 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const formData = await request.formData()
-    const title = formData.get('title') as string
-    const description = formData.get('description') as string
-    const image = formData.get('image') as File
-
-    let imageUrl = ''
-    
-    if (image) {
-      const bytes = await image.arrayBuffer()
-      const buffer = Buffer.from(bytes)
-      imageUrl = await uploadToCloudinary(buffer, 'saudiscraptrader/hero', image.type || 'image/png')
-    }
+    const body = await request.json()
+    const { title, subtitle, description, active, order, imageUrl } = body
 
     const slide = await prisma.heroSlide.create({
       data: {
         title,
+        subtitle,
         description,
-        imageUrl,
-        // Buttons are handled by the frontend default CTAs; do not allow admin to set custom buttons here
-        buttonText: null,
-        buttonLink: null,
-        order: 0
+        imageUrl: imageUrl || '',
+        active: active ?? true,
+        order: order || 0
       }
     })
 
     return NextResponse.json(slide)
   } catch (error) {
+    console.error('HeroSlides POST Error:', error)
     return NextResponse.json({ error: 'Failed to create slide' }, { status: 500 })
   }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+
 import { useState } from 'react'
 import ServiceCard from '@/components/home/ServiceCard'
 
@@ -98,19 +98,11 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Heading — card style */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-4 md:mb-16"
+        <div
+          className="text-center mb-4 md:mb-16 animate-in fade-in slide-in-from-bottom-8 duration-500"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-gradient-to-r from-[#8C52FF]/8 to-[#A2B52A]/6 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/2"
+          <div
+            className="bg-gradient-to-r from-[#8C52FF]/8 to-[#A2B52A]/6 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/2 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
           >
           
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-3">
@@ -132,25 +124,20 @@ and the value it delivers.
               <span className="w-8 h-1 rounded-full bg-gradient-to-r from-[#8C52FF]/40 to-[#A2B52A]/40"></span>
               <span className="w-2 h-2 rounded-full bg-[#A2B52A]/40"></span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {displayServices.map((service, index) => (
-            <motion.div
+            <div
               key={service.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              onHoverStart={() => setHoveredIndex(index)}
-              onHoverEnd={() => setHoveredIndex(null)}
-              className="h-full"
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className="h-full hover:-translate-y-2 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-8"
             >
               <ServiceCard service={service} />
-            </motion.div>
+            </div>
           ))}
         </div>
 

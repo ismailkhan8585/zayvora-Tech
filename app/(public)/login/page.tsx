@@ -5,7 +5,6 @@
 import { useState, useEffect } from 'react'
 import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 
 export default function LoginPage() {
@@ -66,12 +65,7 @@ export default function LoginPage() {
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mb-48 blur-3xl"></div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 w-full max-w-md"
-      >
+      <div className="relative z-10 w-full max-w-md">
         {/* Card */}
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           {/* Header */}
@@ -89,13 +83,9 @@ export default function LoginPage() {
           <div className="p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm"
-                >
+                <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm">
                   {error}
-                </motion.div>
+                </div>
               )}
 
               {/* Email Field */}
@@ -189,7 +179,7 @@ export default function LoginPage() {
             Back to Home
           </a>
         </p>
-      </motion.div>
+      </div>
     </div>
   )
 }

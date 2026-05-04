@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+
 
 interface Message {
   id: string
@@ -21,30 +21,34 @@ export default function MessagesPage() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<'ALL' | 'PENDING' | 'CONTACTED' | 'COMPLETED' | 'SPAM'>('ALL')
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null)
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
 
   useEffect(() => {
     fetchMessages()
   }, [])
 
   const fetchMessages = async () => {
+    const loadingId = showLoading('Loading messages...')
     try {
       const res = await fetch('/api/admin/messages')
       if (res.ok) {
         const data = await res.json()
         setMessages(Array.isArray(data) ? data : [])
       } else {
-        toast.error('Failed to fetch messages')
+        showError('Failed to fetch messages')
         setMessages([])
       }
     } catch (error) {
-      toast.error('Failed to fetch messages')
+      showError('Failed to fetch messages')
       setMessages([])
     } finally {
       setLoading(false)
+      dismiss(loadingId)
     }
   }
 
   const updateStatus = async (id: string, status: Message['status']) => {
+    const loadingId = showLoading('Updating message status...')
     try {
       const res = await fetch(`/api/admin/messages/${id}`, {
         method: 'PATCH',
@@ -53,14 +57,16 @@ export default function MessagesPage() {
       })
 
       if (res.ok) {
-        toast.success('Status updated')
+        success('Status updated')
         fetchMessages()
         setSelectedMessage(null)
       } else {
-        toast.error('Failed to update status')
+        showError('Failed to update status')
       }
     } catch (error) {
-      toast.error('Failed to update status')
+      showError('Failed to update status')
+    } finally {
+      dismiss(loadingId)
     }
   }
 
@@ -106,10 +112,7 @@ export default function MessagesPage() {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-    >
+    <div className="animate-in fade-in duration-500">
       {/* Header */}
       <div className="mb-4 sm:mb-6 md:mb-8">
         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold flex items-center mb-2">
@@ -128,12 +131,9 @@ export default function MessagesPage() {
           { label: 'Completed', count: stats.completed, icon: 'fa-check-double', gradient: 'from-green-400 to-green-600' },
           { label: 'Spam', count: stats.spam, icon: 'fa-ban', gradient: 'from-red-400 to-red-600' }
         ].map((stat, idx) => (
-          <motion.div
+          <div
             key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="bg-white rounded-lg shadow-md p-3 sm:p-4 md:p-6 hover:shadow-lg transition-shadow duration-300"
+            className="bg-white rounded-lg shadow-md p-3 sm:p-4 md:p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <p className="text-xs sm:text-sm md:text-base text-gray-600 font-semibold truncate">{stat.label}</p>
@@ -142,7 +142,7 @@ export default function MessagesPage() {
               </div>
             </div>
             <p className="text-2xl sm:text-3xl font-bold text-gray-800">{stat.count}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -150,12 +150,10 @@ export default function MessagesPage() {
       <div className="mb-6 sm:mb-8">
         <div className="flex flex-wrap gap-2 sm:gap-3">
           {(['ALL', 'PENDING', 'CONTACTED', 'COMPLETED', 'SPAM'] as const).map((status) => (
-            <motion.button
+            <button
               key={status}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => setFilter(status)}
-              className={`px-3 sm:px-6 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-1 sm:space-x-2 ${
+              className={`px-3 sm:px-6 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-1 sm:space-x-2 hover:scale-105 active:scale-95 ${
                 filter === status
                   ? 'bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg'
                   : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-[#0D1B3E]'
@@ -170,7 +168,7 @@ export default function MessagesPage() {
               }`}></i>
               <span className="hidden sm:inline">{status}</span>
               <span className="inline sm:hidden">{status.slice(0, 3)}</span>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -178,23 +176,18 @@ export default function MessagesPage() {
       {/* Messages List */}
       <div className="space-y-3 sm:space-y-4">
         {filteredMessages.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+          <div
             className="bg-white rounded-lg shadow-md p-6 sm:p-12 text-center"
           >
             <i className="fas fa-inbox text-3xl sm:text-4xl text-gray-300 mb-4"></i>
             <p className="text-gray-500 text-sm sm:text-lg">No messages found for this filter</p>
-          </motion.div>
+          </div>
         ) : (
           filteredMessages.map((message, idx) => (
-            <motion.div
+            <div
               key={message.id}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: idx * 0.05 }}
               onClick={() => setSelectedMessage(message)}
-              className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer border-l-4 border-[#0D1B3E] hover:border-accent p-4 sm:p-6"
+              className="bg-white rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-l-4 border-[#0D1B3E] hover:border-accent p-4 sm:p-6"
             >
               <div className="space-y-4">
                 {/* Header: Name and Status Row */}
@@ -292,26 +285,20 @@ export default function MessagesPage() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))
         )}
       </div>
 
       {/* Detail Modal */}
       {selectedMessage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-in fade-in duration-300"
           onClick={() => setSelectedMessage(null)}
         >
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.95, opacity: 0 }}
+          <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-96 overflow-y-auto"
+            className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-96 overflow-y-auto animate-in zoom-in-95 duration-300"
           >
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-6 sticky top-0">
@@ -413,10 +400,10 @@ export default function MessagesPage() {
                 )}
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       )}
-    </motion.div>
+    </div>
   )
 }
 

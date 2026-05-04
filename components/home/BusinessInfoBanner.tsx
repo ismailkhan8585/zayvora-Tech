@@ -1,7 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
-
 export default function BusinessInfoBanner() {
   const features = [
     {
@@ -34,26 +32,6 @@ export default function BusinessInfoBanner() {
     }
   ]
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
-  }
-
   return (
     <section className="py-8 md:py-12 lg:py-16 bg-gradient-to-r from-primary via-primary-dark to-accent text-white relative overflow-hidden">
       {/* Background decoration */}
@@ -63,19 +41,9 @@ export default function BusinessInfoBanner() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group"
-            >
+            <div key={index} className="group">
               <div className="text-center p-6 md:p-8 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 transform hover:scale-105 border border-white/20">
                 <div className={`inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br ${feature.color} text-white mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl`}>
                   <i className={`fas ${feature.icon} text-2xl md:text-3xl`}></i>
@@ -83,9 +51,9 @@ export default function BusinessInfoBanner() {
                 <h3 className="text-lg md:text-xl font-bold mb-2">{feature.title}</h3>
                 <p className="text-sm opacity-75">{feature.description}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

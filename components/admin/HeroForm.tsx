@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+import { uploadImage } from '@/lib/cloudinary-frontend'
+
 import Image from 'next/image'
 
 interface HeroFormProps {
@@ -15,13 +16,16 @@ interface HeroFormProps {
 export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) {
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(slide?.imageUrl || '')
+  const [imageUrl, setImageUrl] = useState(slide?.imageUrl || '')
   const [dragActive, setDragActive] = useState(false)
   const { register, handleSubmit, reset, formState: { errors } } = useForm()
+  const { success, error: showError, loading: showLoading, dismiss } = useNotification()
 
   useEffect(() => {
     if (slide) {
       reset(slide)
       setImagePreview(slide.imageUrl)
+      setImageUrl(slide.imageUrl)
     }
   }, [slide, reset])
 
@@ -29,16 +33,13 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
     setLoading(true)
     
     try {
-      const formData = new FormData()
-      formData.append('title', data.title)
-      formData.append('arabicTitle', data.arabicTitle)
-      formData.append('description', data.description)
-
-      formData.append('active', data.active)
-      formData.append('order', data.order || '0')
-      
-      if (data.image && data.image[0]) {
-        formData.append('image', data.image[0])
+      const payload = {
+        title: data.title,
+        subtitle: data.subtitle,
+        description: data.description,
+        active: data.active,
+        order: data.order || 0,
+        imageUrl: imageUrl || null
       }
 
       const url = slide 
@@ -49,31 +50,39 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
 
       const res = await fetch(url, {
         method,
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       })
 
       if (res.ok) {
-        toast.success(slide ? 'Slide updated!' : 'Slide created!')
+        success(slide ? 'Slide updated!' : 'Slide created!')
         onSuccess()
       } else {
         throw new Error('Failed to save slide')
       }
     } catch (error) {
-      toast.error('Failed to save slide')
+      showError('Failed to save slide')
       console.error(error)
     } finally {
       setLoading(false)
     }
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string)
+      const loadingId = showLoading('Uploading image...')
+      try {
+        const url = await uploadImage(file, 'saudiscraptrader/hero')
+        setImageUrl(url)
+        setImagePreview(URL.createObjectURL(file))
+        success('Image uploaded successfully')
+      } catch (error) {
+        showError('Failed to upload image')
+        console.error(error)
+      } finally {
+        dismiss(loadingId)
       }
-      reader.readAsDataURL(file)
     }
   }
 
@@ -87,27 +96,32 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
     }
   }
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setDragActive(false)
     
     const files = e.dataTransfer?.files
     if (files && files[0]) {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string)
+      const file = files[0]
+      const loadingId = showLoading('Uploading image...')
+      try {
+        const url = await uploadImage(file, 'saudiscraptrader/hero')
+        setImageUrl(url)
+        setImagePreview(URL.createObjectURL(file))
+        success('Image uploaded successfully')
+      } catch (error) {
+        showError('Failed to upload image')
+        console.error(error)
+      } finally {
+        dismiss(loadingId)
       }
-      reader.readAsDataURL(files[0])
     }
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+    <div
+      className="bg-white rounded-xl shadow-lg overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-8">
         <h2 className="text-3xl font-bold flex items-center">
@@ -120,11 +134,7 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {/* English and Arabic Titles */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-left-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-heading mr-2 text-primary"></i>
                 Title (English) *
@@ -142,39 +152,31 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
                   {errors.title.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-heading mr-2 text-primary"></i>
                 Ø§Ù„Ø¹Ù†ÙˆØ§Ù† (Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©) *
               </label>
               <input
-                {...register('arabicTitle', { required: 'Arabic title is required' })}
+                {...register('subtitle', { required: 'Subtitle is required' })}
                 className={`w-full px-4 py-3 border-2 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 font-cairo text-right ${
-                  errors.arabicTitle ? 'border-red-500' : 'border-gray-300'
+                  errors.subtitle ? 'border-red-500' : 'border-gray-300'
                 }`}
                 placeholder="Ø§Ù„Ø¹Ù†ÙˆØ§Ù† Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©"
               />
-              {errors.arabicTitle && (
+              {errors.subtitle && (
                 <p className="text-red-500 text-sm mt-2 flex items-center">
                   <i className="fas fa-exclamation-circle mr-2"></i>
-                  {errors.arabicTitle.message as string}
+                  {errors.subtitle.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
           </div>
 
           {/* Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-align-left mr-2 text-primary"></i>
               Description *
@@ -193,16 +195,12 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
                 {errors.description.message as string}
               </p>
             )}
-          </motion.div>
+          </div>
 
 
 
           {/* Order */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-sort-numeric-up mr-2 text-primary"></i>
               Display Order
@@ -213,14 +211,10 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
               className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
               placeholder="0"
             />
-          </motion.div>
+          </div>
 
           {/* Image Upload */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-image mr-2 text-primary"></i>
               Hero Image
@@ -266,14 +260,11 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Active Checkbox */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+          <div
+            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500"
           >
             <input
               type="checkbox"
@@ -286,14 +277,11 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
               <i className="fas fa-check-circle mr-2 text-primary text-lg"></i>
               <span className="font-semibold text-gray-700">Active / Visible</span>
             </label>
-          </motion.div>
+          </div>
 
           {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="flex justify-end space-x-4 pt-6 border-t"
+          <div
+            className="flex justify-end space-x-4 pt-6 border-t animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700"
           >
             <button
               type="button"
@@ -321,10 +309,10 @@ export default function HeroForm({ slide, onSuccess, onCancel }: HeroFormProps) 
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         </form>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

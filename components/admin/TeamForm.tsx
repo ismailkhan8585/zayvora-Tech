@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
-import { motion } from 'framer-motion'
+import { useNotification } from '@/context/NotificationContext'
+import { uploadImage } from '@/lib/cloudinary-frontend'
+
 import Image from 'next/image'
 
 interface TeamFormProps {
@@ -20,6 +21,7 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [selectedCoverFile, setSelectedCoverFile] = useState<File | null>(null)
   const { register, handleSubmit, reset, formState: { errors } } = useForm()
+  const { success, error: showError } = useNotification()
 
   useEffect(() => {
     if (member) {
@@ -35,42 +37,38 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
     setLoading(true)
     
     try {
-      const formData = new FormData()
-      formData.append('name', data.name)
-      formData.append('role', data.role)
-      formData.append('bio', data.bio || '')
-      formData.append('shortBio', data.shortBio || '')
-      formData.append('experience', data.experience || '')
-      formData.append('skills', data.skills || '')
-      formData.append('phone', data.phone || '')
-      formData.append('whatsapp', data.whatsapp || '')
-      formData.append('linkedin', data.linkedin || '')
-      formData.append('portfolio', data.portfolio || '')
-      formData.append('github', data.github || '')
-      formData.append('twitter', data.twitter || '')
-      formData.append('email', data.email || '')
-      formData.append('facebook', data.facebook || '')
-      formData.append('active', data.active)
-      formData.append('order', data.order || '0')
-      
-      if (data.image && data.image[0]) {
-        console.log('Image file selected:', data.image[0].name, 'Size:', data.image[0].size)
-        formData.append('image', data.image[0])
-      } else if (selectedFile) {
-        console.log('Using drag-drop image:', selectedFile.name, 'Size:', selectedFile.size)
-        formData.append('image', selectedFile)
-      } else {
-        console.log('No image file selected')
+      let imageUrl = member?.imageUrl || ''
+      let coverImageUrl = member?.coverImage || ''
+
+      // Upload profile image if selected
+      if (selectedFile) {
+        imageUrl = await uploadImage(selectedFile, 'zayvora/team')
       }
 
-      if (data.coverImage && data.coverImage[0]) {
-        console.log('Cover image file selected:', data.coverImage[0].name, 'Size:', data.coverImage[0].size)
-        formData.append('coverImage', data.coverImage[0])
-      } else if (selectedCoverFile) {
-        console.log('Using drag-drop cover image:', selectedCoverFile.name, 'Size:', selectedCoverFile.size)
-        formData.append('coverImage', selectedCoverFile)
-      } else {
-        console.log('No cover image file selected')
+      // Upload cover image if selected
+      if (selectedCoverFile) {
+        coverImageUrl = await uploadImage(selectedCoverFile, 'zayvora/team/covers')
+      }
+
+      const payload = {
+        name: data.name,
+        role: data.role,
+        bio: data.bio || '',
+        shortBio: data.shortBio || '',
+        experience: data.experience || '',
+        skills: data.skills ? data.skills.split(',').map((s: string) => s.trim()) : [],
+        phone: data.phone || '',
+        whatsapp: data.whatsapp || '',
+        linkedin: data.linkedin || '',
+        portfolio: data.portfolio || '',
+        github: data.github || '',
+        twitter: data.twitter || '',
+        email: data.email || '',
+        facebook: data.facebook || '',
+        active: data.active ?? true,
+        order: parseInt(data.order) || 0,
+        imageUrl,
+        coverImage: coverImageUrl
       }
 
       const url = member 
@@ -81,17 +79,21 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
 
       const res = await fetch(url, {
         method,
-        body: formData
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
       })
 
       if (res.ok) {
-        toast.success(member ? 'Team member updated!' : 'Team member created!')
+        success(member ? 'Team member updated!' : 'Team member created!')
         onSuccess()
       } else {
-        throw new Error('Failed to save team member')
+        const errorData = await res.json()
+        throw new Error(errorData.error || 'Failed to save team member')
       }
     } catch (error) {
-      toast.error('Failed to save team member')
+      showError(error instanceof Error ? error.message : 'Failed to save team member')
       console.error(error)
     } finally {
       setLoading(false)
@@ -137,11 +139,8 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+    <div
+      className="bg-white rounded-xl shadow-lg overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="bg-gradient-to-r from-primary to-primary-dark text-white p-8">
         <h2 className="text-3xl font-bold flex items-center">
@@ -154,11 +153,7 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {/* Name and LinkedIn */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-left-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-user mr-2 text-primary"></i>
                 Full Name *
@@ -176,13 +171,9 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                   {errors.name.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-4 duration-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fab fa-linkedin mr-2 text-primary"></i>
                 LinkedIn Profile
@@ -192,15 +183,11 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="linkedin.com/in/username"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Role */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-briefcase mr-2 text-primary"></i>
               Job Title / Role *
@@ -218,14 +205,10 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 {errors.role.message as string}
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* Experience / Job Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-150">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-certificate mr-2 text-primary"></i>
               Experience / Job Description
@@ -236,14 +219,10 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
               placeholder="e.g., 5+ years of experience in software development..."
               rows={3}
             />
-          </motion.div>
+          </div>
 
           {/* Expertise / Skills */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-tools mr-2 text-primary"></i>
               Expertise / Skills
@@ -254,15 +233,11 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
               placeholder="e.g., Leadership, Strategy, Innovation, Development (comma-separated)"
             />
             <p className="text-xs text-gray-500 mt-1">Separate skills with commas</p>
-          </motion.div>
+          </div>
 
           {/* Phone and WhatsApp */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-phone mr-2 text-primary"></i>
                 Phone Number *
@@ -280,13 +255,9 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                   {errors.phone.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fab fa-whatsapp mr-2 text-primary"></i>
                 WhatsApp Number *
@@ -304,16 +275,12 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                   {errors.whatsapp.message as string}
                 </p>
               )}
-            </motion.div>
+            </div>
           </div>
 
           {/* Social Links - LinkedIn, Portfolio, Facebook */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fab fa-linkedin mr-2 text-primary"></i>
                 LinkedIn Profile
@@ -324,13 +291,9 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="linkedin.com/in/username"
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-450">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fas fa-globe mr-2 text-primary"></i>
                 Portfolio Website
@@ -341,13 +304,9 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="yourwebsite.com"
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
               <label className="block text-sm font-bold text-gray-700 mb-3">
                 <i className="fab fa-facebook mr-2 text-primary"></i>
                 Facebook Profile
@@ -358,15 +317,11 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
                 placeholder="facebook.com/username"
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Order */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-600">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-sort-numeric-up mr-2 text-primary"></i>
               Display Order
@@ -377,14 +332,10 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
               className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
               placeholder="0"
             />
-          </motion.div>
+          </div>
 
           {/* Image Upload */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-image mr-2 text-primary"></i>
               Profile Photo
@@ -430,14 +381,10 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Cover Image Upload */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-800">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-images mr-2 text-primary"></i>
               Cover Photo (Optional)
@@ -472,14 +419,11 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Active Checkbox */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"
+          <div
+            className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-500 delay-900"
           >
             <input
               type="checkbox"
@@ -492,14 +436,11 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
               <i className="fas fa-check-circle mr-2 text-primary text-lg"></i>
               <span className="font-semibold text-gray-700">Active / Visible</span>
             </label>
-          </motion.div>
+          </div>
 
           {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="flex justify-end space-x-4 pt-6 border-t"
+          <div
+            className="flex justify-end space-x-4 pt-6 border-t animate-in fade-in slide-in-from-bottom-4 duration-500 delay-1000"
           >
             <button
               type="button"
@@ -527,10 +468,10 @@ export default function TeamForm({ member, onSuccess, onCancel }: TeamFormProps)
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         </form>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

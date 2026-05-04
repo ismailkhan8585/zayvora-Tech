@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { toast } from 'react-hot-toast'
+import { useNotification } from '@/context/NotificationContext'
 import TeamForm from '@/components/admin/TeamForm'
 
 interface TeamMember {
@@ -30,6 +30,7 @@ export default function TeamPage() {
   const [members, setMembers] = useState<TeamMember[]>([])
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null)
   const [showForm, setShowForm] = useState(false)
+  const { success, error: showError } = useNotification()
 
   useEffect(() => {
     fetchMembers()
@@ -41,7 +42,7 @@ export default function TeamPage() {
       const data = await res.json()
       setMembers(Array.isArray(data) ? data : [])
     } catch (error) {
-      toast.error('Failed to fetch team members')
+      showError('Failed to fetch team members')
       setMembers([])
     }
   }
@@ -55,13 +56,13 @@ export default function TeamPage() {
       })
       
       if (res.ok) {
-        toast.success('Team member deleted successfully')
+        success('Team member deleted successfully')
         fetchMembers()
       } else {
-        toast.error('Failed to delete team member')
+        showError('Failed to delete team member')
       }
     } catch (error) {
-      toast.error('Failed to delete team member')
+      showError('Failed to delete team member')
     }
   }
 

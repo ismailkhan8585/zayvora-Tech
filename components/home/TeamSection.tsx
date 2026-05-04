@@ -2,7 +2,7 @@
 
 'use client'
 
-import { motion } from 'framer-motion'
+
 import { useState } from 'react'
 import Image from 'next/image'
 import TeamCard from './TeamCard'
@@ -44,38 +44,26 @@ export default function TeamSection({ team }: TeamSectionProps) {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Intro - Enhanced with more professional content */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
+        <div 
+          className="text-center mb-12 md:mb-16 animate-in fade-in slide-in-from-bottom-8 duration-500"
         >
           
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4"
+          <h2 
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
           >
             Meet Our <span className="text-[#b5cc00] relative inline-block">Team
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#b5cc00]/30 rounded-full"></span>
             </span>
-          </motion.h2>
+          </h2>
           
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed"
+          <p 
+            className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400"
           >
             The talented professionals behind Zayvora Tech, dedicated to delivering excellence 
             and innovation in every project across the Middle East and beyond.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Team Stats Strip - REMOVED as per user request */}
 
@@ -96,48 +84,29 @@ export default function TeamSection({ team }: TeamSectionProps) {
           
           {/* Scrolling container */}
           <div className="overflow-x-auto scrollbar-hide py-4" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            <motion.div 
-              className="flex gap-6 px-4 md:px-8"
-              animate={{
-                x: [0, -2000]
-              }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 40,
-                  ease: "linear",
-                },
-              }}
+            <div 
+              className="flex gap-6 px-4 md:px-8 animate-[scroll_40s_linear_infinite]"
               style={{ width: 'max-content' }}
             >
               {/* Duplicate items for seamless infinite scroll */}
               {[...team, ...team, ...team].map((member, index) => (
                 <div key={`${member.id}-${index}`} className="flex-shrink-0 w-72 md:w-80">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    whileHover={{ y: -8 }}
-                    onHoverStart={() => setHoveredIndex(index % team.length)}
-                    onHoverEnd={() => setHoveredIndex(null)}
+                  <div
+                    onMouseEnter={() => setHoveredIndex(index % team.length)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    className="hover:-translate-y-2 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-4 duration-500"
                   >
                     <TeamCard member={member} />
-                  </motion.div>
+                  </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Bottom CTA Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="mt-16 text-center"
+        <div 
+          className="mt-16 text-center animate-in fade-in slide-in-from-bottom-8 duration-500 delay-700"
         >
           <div className="bg-gradient-to-r from-[#7b2fbe]/10 to-[#b5cc00]/10 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#7b2fbe]/20">
             <h4 className="text-2xl md:text-3xl font-bold text-[#0d0d0d] mb-3">
@@ -146,18 +115,21 @@ export default function TeamSection({ team }: TeamSectionProps) {
             <p className="text-base md:text-lg text-[#0d0d0d]/70 mb-6 max-w-2xl mx-auto">
               We're always looking for talented individuals to join our growing family
             </p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-[#7b2fbe] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#b5cc00]"
+            <button
+              className="px-8 py-3 bg-[#7b2fbe] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#b5cc00] hover:scale-105 active:scale-95"
             >
               View Careers
-            </motion.button>
+            </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <style jsx>{`
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-2000px); }
+        }
+
         @keyframes pulse-slow {
           0%, 100% { opacity: 0.3; transform: scale(1); }
           50% { opacity: 0.6; transform: scale(1.1); }
