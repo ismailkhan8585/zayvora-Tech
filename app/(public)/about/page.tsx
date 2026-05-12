@@ -1,201 +1,230 @@
 'use client'
 
 import ScrollReveal from '@/components/home/ScrollReveal'
-import Image from 'next/image'
 import Link from 'next/link'
+import { Rocket, Briefcase, Handshake, Zap, Target, Eye, Monitor, Clock, Headphones, Shield } from 'lucide-react'
 
 export default function AboutPage() {
   const stats = [
-    { number: '5+', label: 'Years Experience' },
-    { number: '500+', label: 'Projects Completed' },
-    { number: '200+', label: 'Happy Clients' },
-    { number: '24/7', label: 'Customer Support' },
+    { number: '5+', label: 'Years Experience', icon: Rocket },
+    { number: '500+', label: 'Projects Completed', icon: Briefcase },
+    { number: '200+', label: 'Happy Clients', icon: Handshake },
+    { number: '24/7', label: 'Customer Support', icon: Zap },
   ]
 
   const values = [
     {
-      icon: 'fas fa-rocket',
+      icon: Rocket,
       title: 'Innovation',
-      description: 'We stay ahead of technology trends to deliver cutting-edge solutions that give your business a competitive edge.',
+      description:
+        'We build future-ready digital solutions with modern technologies and smart business strategies.',
     },
     {
-      icon: 'fas fa-users',
+      icon: Handshake,
       title: 'Customer Focus',
-      description: 'Your success is our priority. We build lasting relationships through exceptional service and dedicated support.',
+      description:
+        'Your growth and satisfaction are always our top priorities in every project.',
     },
     {
-      icon: 'fas fa-award',
+      icon: Target,
       title: 'Excellence',
-      description: 'We strive for excellence in every project, delivering results that exceed expectations and industry standards.',
+      description:
+        'We deliver premium quality work for attention to detail and high performance.',
     },
     {
-      icon: 'fas fa-shield-alt',
+      icon: Shield,
       title: 'Reliability',
-      description: 'Count on us for dependable solutions and consistent performance. We deliver what we promise, on time.',
+      description:
+        'Businesses trust us because we provide dependable and scalable solutions.',
     },
     {
-      icon: 'fas fa-lightbulb',
+      icon: Eye,
       title: 'Creativity',
-      description: 'We bring fresh ideas and innovative approaches to solve complex challenges and transform your vision into reality.',
+      description:
+        'We transform unique ideas into engaging digital experiences that stand out.',
     },
     {
-      icon: 'fas fa-handshake',
-      title: 'Partnership',
-      description: 'We work as an extension of your team, fostering collaborative partnerships that drive mutual success.',
+      icon: Zap,
+      title: 'Growth',
+      description:
+        'Our goal is to help businesses grow faster through smart digital transformation.',
     },
   ]
 
   const whyChooseUs = [
     {
-      icon: 'fas fa-laptop-code',
+      icon: Monitor,
       title: 'Expert Developers',
-      description: 'Our skilled team has expertise across modern technologies and frameworks.',
+      description:
+        'Professional developers with modern tech expertise and real-world experience.',
     },
     {
-      icon: 'fas fa-clock',
+      icon: Clock,
       title: 'On-Time Delivery',
-      description: 'We value your time and deliver projects within agreed timelines without compromising quality.',
+      description:
+        'We deliver high-quality projects on time without compromising performance.',
     },
     {
-      icon: 'fas fa-headset',
+      icon: Headphones,
       title: 'Dedicated Support',
-      description: 'Our support team is available around the clock to assist you with any questions or issues.',
+      description:
+        'Friendly support team available to guide and help you anytime.',
     },
     {
-      icon: 'fas fa-lock',
+      icon: Shield,
       title: 'Secure Solutions',
-      description: 'We prioritize security in every solution, protecting your data and business assets.',
+      description:
+        'Security-focused systems that protect your business and customer data.',
     },
   ]
 
-
-
   return (
-    <main className="min-h-screen w-full overflow-x-hidden">
-      {/* Hero Section */}
+    <main className="min-h-screen overflow-x-hidden bg-[#050507] text-white">
+
+      {/* HERO SECTION */}
       <section
-        className="relative min-h-[60vh] bg-cover bg-center bg-no-repeat flex items-center justify-center overflow-hidden"
-        style={{ 
-          backgroundImage: "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"
+        className="relative flex min-h-[85vh] items-center justify-center overflow-hidden"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2070&q=80')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8C52FF]/90 to-[#AB80FF]/80"></div>
-        
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#0D1B3E]/30 rounded-full blur-3xl"></div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center text-white py-8 md:py-12">
-          <div className="animate-in fade-in duration-700">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">About Zayvora Tech</h1>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto text-white/90 leading-relaxed">
-              A leading IT company delivering innovative software solutions and digital transformation services to businesses worldwide.
+        {/* OVERLAY */}
+        <div className="absolute inset-0 bg-black/70" />
+
+        {/* GLOW EFFECTS */}
+        <div className="absolute left-0 top-0 h-[400px] w-[400px] rounded-full bg-[#B5CC00]/20 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-[#7B2FBE]/30 blur-[140px]" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center">
+          <ScrollReveal>
+            <div className="inline-flex items-center rounded-full border border-white/10 bg-white/10 px-5 py-2 text-sm font-medium text-[#B5CC00] backdrop-blur-xl">
+              About Zayvora Tech
+            </div>
+
+            <h1 className="mt-6 text-5xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+              Building The Future With{' '}
+              <span className="bg-gradient-to-r from-[#B5CC00] to-[#8C52FF] bg-clip-text text-transparent">
+                Smart Digital Solutions
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/70">
+              We help businesses transform ideas into scalable digital experiences through modern technology, innovation, and growth-focused solutions.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 justify-center">
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
-                href={`https://wa.me/923251851838?text=${encodeURIComponent('Hello Zayvora Tech, I would like to know more about your services.')}`}
+                href="https://wa.me/923235517140"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="group relative px-6 py-3 bg-gradient-to-r from-[#25D366] to-[#1EBEA5] text-white font-bold rounded-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center"
+                className="rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1EBEA5] px-8 py-4 font-bold text-white shadow-2xl transition-all duration-300 hover:scale-105"
               >
-                <i className="fab fa-whatsapp text-xl mr-2"></i>
-                <span>WhatsApp</span>
+                WhatsApp Us
               </a>
 
-              <a
+              <Link
                 href="/contact"
-                className="group relative px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold rounded-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center"
+                className="rounded-2xl border border-white/10 bg-white/10 px-8 py-4 font-bold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
               >
-                <i className="fas fa-envelope text-xl mr-2"></i>
-                <span>Contact us</span>
-              </a>
-            </div> 
-          </div>
+                Contact Us
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
-          >
-            {stats.map((stat, index) => (
-              <ScrollReveal
-                key={index}
-                delay={index * 0.1}
-              >
-                <div className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-brand-purple mb-2">{stat.number}</div>
-                <div className="text-gray-600 font-medium">{stat.label}</div>
+      {/* STATS */}
+      <section className="relative py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 md:grid-cols-4">
+          {stats.map((stat, index) => (
+            <ScrollReveal key={index} delay={index * 0.1}>
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#B5CC00]/40 hover:bg-white/10">
+                <stat.icon className="mx-auto mb-3 h-10 w-10 text-[#B5CC00]" />
+                <div className="text-4xl font-black text-[#B5CC00]">
+                  {stat.number}
                 </div>
-              </ScrollReveal>
-            ))}
-          </div>
+                <div className="mt-2 text-sm uppercase tracking-wide text-white/60">
+                  {stat.label}
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
-            <ScrollReveal direction="right">
-              <div
-                className="bg-white rounded-2xl p-8 shadow-lg h-full"
-              >
-              <div className="w-16 h-16 bg-brand-purple/10 rounded-xl flex items-center justify-center mb-6">
-                <i className="fas fa-bullseye text-3xl text-brand-purple"></i>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
-              <p className="text-gray-600 leading-relaxed">
-                To empower businesses with innovative technology solutions that drive growth, efficiency, and digital transformation. We strive to be a trusted technology partner, delivering exceptional software solutions that help our clients stay ahead in the digital age.
-              </p>
-              </div>
-            </ScrollReveal>
+      {/* MISSION & VISION */}
+      <section className="relative py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2">
 
-            <ScrollReveal direction="left">
-              <div
-                className="bg-white rounded-2xl p-8 shadow-lg h-full"
-              >
-              <div className="w-16 h-16 bg-brand-purple/10 rounded-xl flex items-center justify-center mb-6">
-                <i className="fas fa-eye text-3xl text-brand-purple"></i>
+          <ScrollReveal direction="right">
+            <div className="rounded-[32px] border border-white/10 bg-white/5 p-10 backdrop-blur-xl transition-all duration-300 hover:border-[#B5CC00]/30">
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#B5CC00]/10">
+                <Target className="h-10 w-10 text-[#B5CC00]" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
-              <p className="text-gray-600 leading-relaxed">
-                To become a globally recognized IT company known for delivering cutting-edge solutions that transform businesses and improve lives. We envision a future where technology enables businesses of all sizes to achieve their full potential.
+
+              <h2 className="mb-5 text-4xl font-black">
+                Our Mission
+              </h2>
+
+              <p className="text-lg leading-8 text-white/70">
+                Our mission is to empower businesses with innovative digital solutions that improve growth, efficiency, and online success through modern technology and smart strategies.
               </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal direction="left">
+            <div className="rounded-[32px] border border-white/10 bg-white/5 p-10 backdrop-blur-xl transition-all duration-300 hover:border-[#8C52FF]/30">
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#8C52FF]/10">
+                <Eye className="h-10 w-10 text-[#8C52FF]" />
               </div>
-            </ScrollReveal>
-          </div>
+
+              <h2 className="mb-5 text-4xl font-black">
+                Our Vision
+              </h2>
+
+              <p className="text-lg leading-8 text-white/70">
+                We envision a future where businesses of every size can leverage technology to unlock their full potential and create long-lasting digital impact.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Our <span className="text-brand-purple">Core Values</span>
+      {/* VALUES */}
+      <section className="relative py-24">
+        <div className="mx-auto max-w-7xl px-4">
+
+          <div className="mb-16 text-center">
+            <h2 className="text-5xl font-black">
+              Our{' '}
+              <span className="bg-gradient-to-r from-[#B5CC00] to-[#8C52FF] bg-clip-text text-transparent">
+                Core Values
+              </span>
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              The principles that guide everything we do
+
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-white/60">
+              The principles that drive our innovation and commitment to client success.
             </p>
           </div>
 
-          <div 
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {values.map((value, index) => (
               <ScrollReveal key={index} delay={index * 0.1}>
-                <div
-                  className="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300 h-full"
-                >
-                <div className="w-14 h-14 bg-brand-purple/10 rounded-xl flex items-center justify-center mb-4">
-                  <i className={`${value.icon} text-2xl text-brand-purple`}></i>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{value.title}</h3>
-                <p className="text-gray-600">{value.description}</p>
+                <div className="rounded-[30px] border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#B5CC00]/40 hover:bg-white/10">
+
+                  <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#B5CC00]/20 to-[#8C52FF]/20">
+                    <value.icon className="h-8 w-8 text-[#B5CC00]" />
+                  </div>
+
+                  <h3 className="mb-3 text-2xl font-bold">
+                    {value.title}
+                  </h3>
+
+                  <p className="leading-7 text-white/65">
+                    {value.description}
+                  </p>
                 </div>
               </ScrollReveal>
             ))}
@@ -203,29 +232,35 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why Choose <span className="text-brand-purple">Zayvora Tech</span>
+      {/* WHY CHOOSE US */}
+      <section className="relative py-24">
+        <div className="mx-auto max-w-7xl px-4">
+
+          <div className="mb-16 text-center">
+            <h2 className="text-5xl font-black">
+              Why Choose{' '}
+              <span className="text-[#B5CC00]">Zayvora Tech</span>
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              What sets us apart from the rest
+
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-white/60">
+              We combine innovation, creativity, and technical excellence to deliver premium digital experiences.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {whyChooseUs.map((item, index) => (
               <ScrollReveal key={index} delay={index * 0.1}>
-                <div
-                  className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow h-full"
-                >
-                <div className="w-12 h-12 bg-brand-purple/10 rounded-lg flex items-center justify-center mb-4">
-                  <i className={`${item.icon} text-xl text-brand-purple`}></i>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.description}</p>
+                <div className="rounded-[28px] border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#8C52FF]/40 hover:bg-white/10">
+
+                  <item.icon className="mb-5 h-12 w-12 text-[#8C52FF]" />
+
+                  <h3 className="mb-3 text-2xl font-bold">
+                    {item.title}
+                  </h3>
+
+                  <p className="leading-7 text-white/65">
+                    {item.description}
+                  </p>
                 </div>
               </ScrollReveal>
             ))}
@@ -233,28 +268,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-brand-purple">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Start Your Project?
+      {/* CTA */}
+      <section className="relative overflow-hidden py-24">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#7B2FBE] to-[#B5CC00]" />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
+
+          <h2 className="text-5xl font-black text-white">
+            Ready To Build Something Amazing?
           </h2>
-          <p className="text-white/80 mb-8 text-lg">
-            Let's discuss how we can help transform your business with our IT solutions.
+
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">
+            Let’s create powerful digital solutions that grow your business and help you stand out online.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+
+          <div className="mt-10 flex flex-wrap justify-center gap-5">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-brand-lime text-gray-900 font-bold rounded-xl hover:scale-105 transition-transform"
+              className="rounded-2xl bg-black px-8 py-4 font-bold text-white transition-all duration-300 hover:scale-105"
             >
               Get Started
             </Link>
-            <a
+
+            <Link
               href="/services"
-              className="px-8 py-4 bg-white/10 border border-white/20 text-white font-bold rounded-xl hover:bg-white/20 transition-colors"
+              className="rounded-2xl border border-white/20 bg-white/10 px-8 py-4 font-bold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
             >
               Our Services
-            </a>
+            </Link>
           </div>
         </div>
       </section>

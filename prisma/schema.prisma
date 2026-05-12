@@ -122,6 +122,22 @@ model Project {
   updatedAt   DateTime @updatedAt
 }
 
+model Blog {
+  id              String      @id @default(cuid())
+  title           String
+  slug            String      @unique
+  author          String?
+  category        String
+  shortDescription String
+  content         String
+  imageUrl        String?
+  tags            String[]    @default([])
+  status          BlogStatus  @default(DRAFT)
+  publishedAt     DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
 model Client {
   id          String   @id @default(cuid())
   name        String
@@ -209,6 +225,21 @@ model PasswordResetOTP {
   @@index([email])
 }
 
+model Appointment {
+  id              String      @id @default(cuid())
+  name            String
+  email           String
+  phone           String
+  preferredTime   DateTime
+  message         String?
+  status          AppointmentStatus @default(PENDING)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  @@index([email])
+  @@index([status])
+}
+
 enum Role {
   ADMIN
   USER
@@ -219,4 +250,16 @@ enum MessageStatus {
   CONTACTED
   COMPLETED
   SPAM
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
 }

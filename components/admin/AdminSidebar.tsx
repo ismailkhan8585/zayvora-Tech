@@ -26,6 +26,7 @@ export default function AdminSidebar() {
     { href: '/admin/hero', label: 'Hero Slides', icon: 'fa-images' },
     { href: '/admin/projects', label: 'Projects', icon: 'fa-folder-open' },
     { href: '/admin/services', label: 'Services', icon: 'fa-cog' },
+    { href: '/admin/blogs', label: 'Blog', icon: 'fa-newspaper' },
     { href: '/admin/team', label: 'Team', icon: 'fa-users' },
     { href: '/admin/testimonials', label: 'Reviews', icon: 'fa-star' },
     { href: '/admin/messages', label: 'Messages', icon: 'fa-envelope' },

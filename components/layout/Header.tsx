@@ -4,16 +4,19 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -21,117 +24,117 @@ const Navbar = () => {
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Services", href: "/services" },
+    { name: "Business Solutions", href: "/business-solutions" },
     { name: "Projects", href: "/projects" },
+    { name: "Careers", href: "/careers" },
+    { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-md shadow-sm py-3"
-          : "bg-transparent py-5"
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? "bg-white/90 py-3 shadow-sm backdrop-blur-xl"
+          : "bg-transparent py-4 md:py-5"
       }`}
     >
-      <div className="max-w-7xl  mx-auto px-6 md:px-8 flex items-center justify-between">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className=" flex items-center justify-center  hover:scale-105 transition-transform p-1.5">
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="flex items-center gap-2"
+        >
+          <div className="flex items-center justify-center p-1 transition-transform hover:scale-105">
             <Image
               src="/logo.png"
               alt="Zayvora Tech"
-              width={50}
-              height={50}
-              className="object-contain"
+              width={48}
+              height={48}
+              priority
+              className="h-10 w-10 object-contain sm:h-11 sm:w-11"
             />
           </div>
-          {scrolled ? (
-            <Image
-              src="/logo2.png"
-              alt="Zayvora Tech"
-              width={120}
-              height={32}
-              className="object-contain h-8 w-auto"
-            />
-          ) : (
-            <Image
-              src="/logo2whight.png"
-              alt="Zayvora Tech"
-              width={120}
-              height={32}
-              className="object-contain h-8 w-auto"
-            />
-          )}
+
+          <Image
+            src={scrolled || mobileMenuOpen ? "/logo2.png" : "/logo2whight.png"}
+            alt="Zayvora Tech"
+            width={130}
+            height={36}
+            priority
+            className="h-7 w-auto object-contain sm:h-8"
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex mt-4 items-center gap-8">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-brand-purple ${
-                scrolled ? "text-gray-600" : "text-white/90"
+              className={`text-sm font-semibold transition-colors ${
+                pathname === link.href
+                  ? scrolled
+                    ? "text-[#7B2FBE]"
+                    : "text-[#B5CC00]"
+                  : scrolled
+                  ? "text-gray-700 hover:text-[#7B2FBE]"
+                  : "text-white/90 hover:text-[#B5CC00]"
               }`}
             >
               {link.name}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className={`px-6 py-2 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg transform hover:scale-105 inline-flex items-center ${
-              scrolled
-                ? "bg-white text-black hover:bg-gray-100"
-                : "bg-white text-brand-purple hover:bg-gray-100"
-            }`}
-          >
-            Get Started
-          </Link>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Button */}
         <button
-          className="md:hidden text-3xl"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          type="button"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all md:hidden ${
+            scrolled || mobileMenuOpen
+              ? "border-black/10 bg-black/[0.03] text-[#0A0A0F]"
+              : "border-white/15 bg-white/10 text-white backdrop-blur-md"
+          }`}
         >
           {mobileMenuOpen ? (
-            <X
-              className={`w-8 h-8 ${scrolled ? "text-[#0b1c34]" : "text-white"}`}
-            />
+            <X className="h-6 w-6" />
           ) : (
-            <Menu
-              className={`w-8 h-8 ${scrolled ? "text-[#0D1B3E]" : "text-white"}`}
-            />
+            <Menu className="h-6 w-6" />
           )}
         </button>
       </div>
 
-      {/* Mobile Menu Panel */}
-      {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-xl py-6 px-8 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-base font-medium text-gray-900 py-2 px-4 rounded-lg hover:bg-gray-100 hover:text-brand-purple transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            className="bg-gradient-to-r from-brand-purple to-brand-purpleLight text-white text-center py-2 px-4 rounded-full font-semibold "
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Get Started
-          </Link>
+      {/* Mobile Menu */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ${
+          mobileMenuOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="mx-4 mt-3 rounded-3xl border border-black/10 bg-white p-4 shadow-2xl sm:mx-6">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`rounded-2xl px-4 py-3 text-base font-bold transition-colors ${
+                  pathname === link.href
+                    ? "bg-[#F4EEFF] text-[#7B2FBE]"
+                    : "text-[#11111A] hover:bg-[#F4EEFF] hover:text-[#7B2FBE]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
         </div>
-      )}
+      </div>
     </header>
   );
 };
 
 export default Navbar;
-
-

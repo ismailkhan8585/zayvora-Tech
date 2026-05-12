@@ -24,7 +24,7 @@ export default function ContactPage() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4 justify-center">
             <a
-              href={`https://wa.me/923251851838?text=${encodeURIComponent('Hello Zayvora Tech, I would like to inquire about your services.')}`}
+              href={`https://wa.me/923235517140?text=${encodeURIComponent('Hello Zayvora Tech, I would like to inquire about your services.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative px-6 py-3 bg-gradient-to-r from-[#25D366] to-[#1EBEA5] text-white font-bold rounded-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center"
@@ -34,11 +34,11 @@ export default function ContactPage() {
             </a>
 
             <a
-              href="tel:+923251851838"
+              href="tel:+923235517140"
               className="group relative px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold rounded-xl hover:scale-[1.02] transition-all duration-300 shadow-lg flex items-center"
             >
               <i className="fas fa-phone text-xl mr-2"></i>
-              <span>+92 325 1851838</span>
+              <span>+923235517140</span>
             </a>
           </div>
         </div>

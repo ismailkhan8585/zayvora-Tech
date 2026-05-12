@@ -41,7 +41,8 @@ const defaultServices = [
     description: 'Custom websites and web applications built with modern technologies. We create responsive, scalable, and secure web solutions tailored to your business needs.',
     shortDescription: 'Custom websites & web apps',
     icon: 'fa-code',
-    features: ['Custom Websites', 'Web Applications', 'E-commerce Solutions', 'CMS Development']
+    features: ['Custom Websites', 'Web Applications', 'E-commerce Solutions', 'CMS Development'],
+    imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '2',
@@ -49,7 +50,8 @@ const defaultServices = [
     description: 'Native and cross-platform mobile applications for iOS and Android. We build user-friendly apps that engage your customers and streamline business operations.',
     shortDescription: 'iOS & Android apps',
     icon: 'fa-mobile-alt',
-    features: ['iOS Development', 'Android Development', 'Cross-platform Apps', 'App Maintenance']
+    features: ['iOS Development', 'Android Development', 'Cross-platform Apps', 'App Maintenance'],
+    imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '3',
@@ -57,7 +59,8 @@ const defaultServices = [
     description: 'User-centered design that creates seamless digital experiences. Our design team crafts intuitive interfaces that delight users and drive engagement.',
     shortDescription: 'User-centered design',
     icon: 'fa-paint-brush',
-    features: ['UI Design', 'UX Research', 'Wireframing', 'Prototyping']
+    features: ['UI Design', 'UX Research', 'Wireframing', 'Prototyping'],
+    imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '4',
@@ -65,7 +68,8 @@ const defaultServices = [
     description: 'Cloud migration, infrastructure setup, and management services. We help businesses leverage the power of cloud computing for scalability and cost-efficiency.',
     shortDescription: 'Cloud computing services',
     icon: 'fa-cloud',
-    features: ['Cloud Migration', 'AWS/Azure/GCP', 'Cloud Security', 'DevOps']
+    features: ['Cloud Migration', 'AWS/Azure/GCP', 'Cloud Security', 'DevOps'],
+    imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '5',
@@ -73,7 +77,8 @@ const defaultServices = [
     description: 'Strategic technology advice and digital transformation consulting. We help businesses identify opportunities and implement effective IT solutions.',
     shortDescription: 'Strategic tech advice',
     icon: 'fa-lightbulb',
-    features: ['Digital Strategy', 'Technology Audit', 'Process Automation', 'IT Roadmapping']
+    features: ['Digital Strategy', 'Technology Audit', 'Process Automation', 'IT Roadmapping'],
+    imageUrl: 'https://images.unsplash.com/photo-1556767576-5ec41e3239ea?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '6',
@@ -81,7 +86,8 @@ const defaultServices = [
     description: 'Ongoing support and maintenance for your software applications. We ensure your systems remain secure, updated, and performing optimally.',
     shortDescription: 'Ongoing support & updates',
     icon: 'fa-tools',
-    features: ['Bug Fixes', 'Security Updates', 'Performance Optimization', 'Feature Enhancements']
+    features: ['Bug Fixes', 'Security Updates', 'Performance Optimization', 'Feature Enhancements'],
+    imageUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
   },
 ]
 
@@ -92,32 +98,32 @@ const defaultTeam = [
     name: 'Ahmed Al-Rashid',
     role: 'CEO & Founder',
     imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&h=400&q=80',
-    phone: '+923251851838',
-    whatsapp: '+923251851838',
+    phone: '+838923251851',
+    whatsapp: '+923235517140',
   },
   {
     id: '2',
     name: 'Fatima Al-Saud',
     role: 'CTO',
     imageUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&h=400&q=80',
-    phone: '+923251851838',
-    whatsapp: '+923251851838',
+    phone: '+923235517140',
+    whatsapp: '+923235517140',
   },
   {
     id: '3',
     name: 'Mohammed Al-Ghamdi',
     role: 'Lead Developer',
     imageUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&h=400&q=80',
-    phone: '+923251851838',
-    whatsapp: '+923251851838',
+    phone: '+923235517140',
+    whatsapp: '+923235517140',
   },
   {
     id: '4',
     name: 'Sara Al-Otaibi',
     role: 'UI/UX Designer',
     imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&h=400&q=80',
-    phone: '+923251851838',
-    whatsapp: '+923251851838',
+    phone: '+923235517140',
+    whatsapp: '+923235517140',
   },
 ]
 

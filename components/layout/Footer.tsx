@@ -22,18 +22,18 @@ export default function Footer() {
     { href: '/services', label: 'IT Consulting' },
   ];
 
-  const contactInfo = [
-    { icon: Mail, label: 'careers@zayvora.com', href: 'mailto:careers@zayvora.com' },
-    { icon: Phone, label: '+1 (555) 123-4567', href: 'tel:+15551234567' },
-    { icon: MapPin, label: 'Remote / Worldwide', href: null },
-  ];
+ const contactInfo = [
+  { icon: Mail, label: 'careers@zayvora.com', href: 'mailto:careers@zayvora.com' },
+  { icon: Phone, label: '+923235517140', href: 'tel:+923235517140' },
+  { icon: MapPin, label: 'Remote / Worldwide', href: null },
+];
 
-  const socialLinks = [
-    { icon: Facebook, label: 'Facebook', link: '#' },
-    { icon: Twitter, label: 'Twitter', link: '#' },
-    { icon: Instagram, label: 'Instagram', link: '#' },
-    { icon: Linkedin, label: 'LinkedIn', link: '#' },
-  ];
+ const socialLinks = [
+  { icon: Facebook, label: 'Facebook', link: 'https://www.facebook.com/share/1DHgBNM4zQ/' },
+  { icon: Twitter, label: 'Twitter', link: 'https://twitter.com/zayvoratech' },
+  { icon: Instagram, label: 'Instagram', link: 'https://www.instagram.com/zayvoratech.pk?igsh=Ym1hNjBoOWRkN2tx' },
+  { icon: Linkedin, label: 'LinkedIn', link: 'https://www.linkedin.com/company/zayvoratech/' },
+];
 
   return (
     <footer className="bg-[#371c52] text-white w-full" style={{ backgroundColor: '#371c52' }}>

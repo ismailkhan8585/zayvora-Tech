@@ -40,11 +40,11 @@ export default function CTASection() {
         <div className="mt-12 pt-8 border-t border-white/20">
           <div className="flex flex-wrap items-center justify-center gap-8 text-white/80">
             <a 
-              href="tel:+923251851838"
+              href="tel:+923235517140"
               className="flex items-center gap-2 hover:text-white transition-colors"
             >
               <i className="fas fa-phone" />
-              +92 325 1851838
+              +923235517140
             </a>
             <a 
               href="mailto:info@zayvora.tech"

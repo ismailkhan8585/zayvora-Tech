@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { NotificationProvider } from '@/context/NotificationContext'
 import { Notifications } from '@/components/ui/Notification'
 import { AuthProvider } from '@/components/providers/AuthProvider'
+import FixedContactWidget from '@/components/ui/FixedContactWidget'
 import { Analytics } from "@vercel/analytics/next"
 
 const cairo = Cairo({
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     shortcut: '/logo.png',
   },
   openGraph: {
-    title: 'Zayvora Tech | Innovative IT Solutions',
+title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads, Stores & More",
     description: 'Zayvora Tech is a leading IT company delivering innovative software solutions and digital transformation services.',
     url: 'https://zayvora.com',
     siteName: 'Zayvora Tech',
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zayvora Tech | Innovative IT Solutions',
+  title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads, Stores & More",
     description: 'Zayvora Tech is a leading IT company delivering innovative software solutions and digital transformation services.',
     images: ['/logo.png'],
   },
@@ -104,6 +105,7 @@ export default function RootLayout({
         <AuthProvider>
           <NotificationProvider>
             <main>{children}</main>
+            <FixedContactWidget />
             <Notifications />
           </NotificationProvider>
         </AuthProvider>

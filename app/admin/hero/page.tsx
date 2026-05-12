@@ -365,7 +365,7 @@ function HeroSlideForm({ slide, onSuccess, onCancel }: { slide: HeroSlide | null
           </button>
           <button
             type="submit"
-            className="px-6 py-2 bg-[#0D1B3E] text-white rounded-md hover:bg-[#0D1B3E]-dark disabled:opacity-50"
+            className="px-6 py-2 bg-[#0D1B3E] text-black rounded-md hover:bg-[#0D1B3E]-dark disabled:opacity-50"
             disabled={loading}
           >
             {loading ? 'Saving...' : slide ? 'Update' : 'Create'}

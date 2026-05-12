@@ -65,6 +65,29 @@ export default function ContactSection() {
     'Other'
   ]
 
+
+  const socialLinks = [
+  {
+    icon: 'facebook',
+    label: 'Facebook',
+    link: 'https://www.facebook.com/share/1DHgBNM4zQ/',
+  },
+  {
+    icon: 'twitter',
+    label: 'Twitter / X',
+    link: 'https://twitter.com/zayvoratech',
+  },
+  {
+    icon: 'instagram',
+    label: 'Instagram',
+    link: 'https://www.instagram.com/zayvoratech.pk',
+  },
+  {
+    icon: 'linkedin',
+    label: 'LinkedIn',
+    link: 'https://www.linkedin.com/company/zayvoratech/',
+  },
+]
   // Contact information
   const contactInfo = [
     {
@@ -77,15 +100,15 @@ export default function ContactSection() {
     {
       icon: 'fa-phone-alt',
       title: 'Call Us',
-      value: '+92 325 1851838',
-      link: 'tel:+923251851838',
+      value: '+923235517140',
+      link: 'tel:+923235517140',
       color: '#A2B52A'
     },
     {
       icon: 'fa-whatsapp',
       title: 'WhatsApp',
       value: 'Chat with us',
-      link: 'https://wa.me/923251851838',
+      link: 'https://wa.me/+923235517140',
       color: '#25D366'
     },
     {
@@ -303,7 +326,7 @@ export default function ContactSection() {
                 We typically respond within 2-4 hours during business days. For urgent inquiries, please use WhatsApp.
               </p>
               <a 
-                href="https://wa.me/923251851838"
+                href="https://wa.me/923235517140"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-[#8C52FF] font-semibold hover:text-[#A2B52A] transition-colors"
@@ -314,18 +337,7 @@ export default function ContactSection() {
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="flex justify-center gap-4">
-              {['facebook-f', 'twitter', 'linkedin-in', 'instagram'].map((social, index) => (
-                <a
-                  key={social}
-                  href="#"
-                  className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md hover:shadow-xl border border-[#8C52FF]/20 hover:border-[#8C52FF] transition-all duration-300 group"
-                >
-                  <i className={`fab fa-${social} text-[#8C52FF] group-hover:text-[#A2B52A] transition-colors duration-300`}></i>
-                </a>
-              ))}
-            </div>
+            
           </div>
         </div>
 
