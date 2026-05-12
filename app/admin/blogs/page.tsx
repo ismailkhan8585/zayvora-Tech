@@ -96,7 +96,7 @@ export default function AdminBlogPage() {
           className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-primary/20 transition hover:bg-primary-dark"
         >
           <i className="fas fa-plus"></i>
-          New Blog Post
+          New Blog Posts
         </button>
       </div>
 
