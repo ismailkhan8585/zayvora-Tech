@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const session = await authenticateAdminRequest(request)
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   try {
     const services = await prisma.service.findMany({
       include: {
@@ -21,22 +25,22 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
 
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   try {
     const body = await request.json()
-    const { title, description, shortDescription, icon, features, active, order, imageUrl } = body
+    const { title, description, shortDescription, features, active, order, imageUrl, icon } = body
 
     const service = await prisma.service.create({
       data: {
         title,
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
-        icon: icon || null,
+        icon: icon || '',
         imageUrl: imageUrl || '',
         features: features || [],
         order: order || 0,

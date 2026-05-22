@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth"
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 
 // GET /api/admin/child-services?parentId=[serviceId] - Get all child services for a parent
 export async function GET(request: NextRequest) {
+  const session = await authenticateAdminRequest(request)
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const searchParams = request.nextUrl.searchParams
   const parentId = searchParams.get('parentId')
 
@@ -17,8 +21,7 @@ export async function GET(request: NextRequest) {
         parentService: {
           select: {
             id: true,
-            title: true,
-            icon: true
+            title: true
           }
         }
       },
@@ -33,15 +36,15 @@ export async function GET(request: NextRequest) {
 
 // POST /api/admin/child-services - Create new child service
 export async function POST(request: NextRequest) {
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
   
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   try {
     const body = await request.json()
-    const { name, description, shortDescription, parentServiceId, imageUrl, icon, price, duration, features, technologies, active, order } = body
+    const { name, description, shortDescription, parentServiceId, imageUrl, price, duration, features, technologies, active, order } = body
 
     if (!name || !description || !parentServiceId) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
@@ -61,7 +64,6 @@ export async function POST(request: NextRequest) {
         name,
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
-        icon: icon || '',
         imageUrl: imageUrl || '',
         features: features || [],
         technologies: technologies || [],

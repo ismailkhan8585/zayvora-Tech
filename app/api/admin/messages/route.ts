@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth"
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const session = await authenticateAdminRequest(request)
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   try {
     const messages = await prisma.contactMessage.findMany({
       orderBy: { createdAt: 'desc' }

@@ -29,7 +29,8 @@ export default function FloatingActionButton() {
   }
 
   const handleEmail = () => {
-    window.location.href = 'mailto:careers@zayvora.com?subject=Inquiry&body=Hello%20Zayvora%20Tech'
+    window.location.href =
+      'mailto:hello@zayvoratech.com?subject=Inquiry&body=Hello%20Zayvora%20Tech'
     setIsExpanded(false)
   }
 
@@ -59,11 +60,11 @@ export default function FloatingActionButton() {
                 ? 'opacity-100 translate-y-0 pointer-events-auto'
                 : 'opacity-0 translate-y-4 pointer-events-none'
             }`}
-            title="Chat on WhatsApp"
+            title="WhatsApp — Fastest Response"
           >
             <div className="flex items-center gap-3">
               <span className="bg-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium text-gray-800 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                WhatsApp
+                WhatsApp — Fastest Response
               </span>
               <div className="w-14 h-14 bg-gradient-to-br from-[#25D366] to-[#1BAD5E] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <MessageCircle className="w-6 h-6 text-white" strokeWidth={2} />
@@ -79,11 +80,11 @@ export default function FloatingActionButton() {
                 ? 'opacity-100 translate-y-0 pointer-events-auto'
                 : 'opacity-0 translate-y-4 pointer-events-none'
             }`}
-            title="Send Email"
+            title="Email Us — We Reply Within 4 Hours"
           >
             <div className="flex items-center gap-3">
-              <span className="bg-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium text-gray-800 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                Email
+              <span className="bg-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium text-gray-800 max-w-[240px] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                Email Us — We Reply Within 4 Hours
               </span>
               <div className="w-14 h-14 bg-gradient-to-br from-[#EA4335] to-[#C5221F] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <Mail className="w-6 h-6 text-white" strokeWidth={2} />
@@ -99,11 +100,11 @@ export default function FloatingActionButton() {
                 ? 'opacity-100 translate-y-0 pointer-events-auto'
                 : 'opacity-0 translate-y-4 pointer-events-none'
             }`}
-            title="Book Appointment"
+            title="Book Free Strategy Call"
           >
             <div className="flex items-center gap-3">
               <span className="bg-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium text-gray-800 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                Appointment
+                Book Free Strategy Call
               </span>
               <div className="w-14 h-14 bg-gradient-to-br from-brand-purple to-brand-purpleDark rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <Calendar className="w-6 h-6 text-white" strokeWidth={2} />

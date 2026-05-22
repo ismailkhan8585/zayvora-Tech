@@ -22,8 +22,9 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.zayvoratech.com'),
-  title: 'Zayvora Tech | Innovative IT Solutions',
-  description: 'Zayvora Tech is a leading IT company delivering innovative software solutions, web development, mobile apps, and digital transformation services. Transform your business with cutting-edge technology.',
+  title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads & E-Commerce Stores",
+  description:
+    "Zayvora Tech is Pakistan's complete digital growth team — websites, stores, ads, social media, branding & more. One team. One fee. Real results.",
   keywords: 'IT company, software development, web development, mobile apps, digital transformation, tech solutions, Zayvora Tech',
   icons: {
     icon: '/logo.png',
@@ -31,12 +32,12 @@ export const metadata: Metadata = {
     shortcut: '/logo.png',
   },
   openGraph: {
-title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads, Stores & More",
-    description: 'Zayvora Tech is a leading IT company delivering innovative software solutions and digital transformation services.',
-    url: 'https://zayvora.com',
+    title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads & E-Commerce Stores",
+    description:
+      "Zayvora Tech is Pakistan's complete digital growth team — websites, stores, ads, social media, branding & more.",
+    url: 'https://www.zayvoratech.com',
     siteName: 'Zayvora Tech',
-    locale: 'en_SA',
-    alternateLocale: 'en_US',
+    locale: 'en_US',
     type: 'website',
     images: [
       {
@@ -49,8 +50,9 @@ title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads, S
   },
   twitter: {
     card: 'summary_large_image',
-  title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads, Stores & More",
-    description: 'Zayvora Tech is a leading IT company delivering innovative software solutions and digital transformation services.',
+    title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads & E-Commerce Stores",
+    description:
+      "Zayvora Tech is Pakistan's complete digital growth team — websites, stores, ads, social media, branding & more.",
     images: ['/logo.png'],
   },
   robots: {
@@ -89,9 +91,9 @@ export default function RootLayout({
                "@context": "https://schema.org",
                "@type": "Organization",
                "name": "Zayvora Tech",
-               "url": "https://zayvora.com",
-               "logo": "https://zayvora.com/logo.png",
-               "description": "Zayvora Tech is a leading IT company delivering innovative software solutions, web development, mobile apps, and digital transformation services.",
+               "url": "https://www.zayvoratech.com",
+               "logo": "https://www.zayvoratech.com/logo.png",
+               "description": "Pakistan's complete digital growth agency — websites, stores, ads, branding, content, and more. One team. One fee. Real results.",
                "sameAs": [
                  "https://facebook.com/zayvora",
                  "https://twitter.com/zayvora",
@@ -101,10 +103,10 @@ export default function RootLayout({
            }}
          />
        </head>
-      <body className="font-roboto">
+      <body className="font-roboto min-h-screen flex flex-col">
         <AuthProvider>
           <NotificationProvider>
-            <main>{children}</main>
+            <main className="flex-1">{children}</main>
             <FixedContactWidget />
             <Notifications />
           </NotificationProvider>

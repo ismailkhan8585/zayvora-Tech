@@ -6,10 +6,10 @@ import { Rocket, Briefcase, Handshake, Zap, Target, Eye, Monitor, Clock, Headpho
 
 export default function AboutPage() {
   const stats = [
-    { number: '5+', label: 'Years Experience', icon: Rocket },
-    { number: '500+', label: 'Projects Completed', icon: Briefcase },
-    { number: '200+', label: 'Happy Clients', icon: Handshake },
-    { number: '24/7', label: 'Customer Support', icon: Zap },
+    { number: '5+', label: 'Years of Proven Results', icon: Rocket },
+    { number: '500+', label: 'Projects Delivered On Time', icon: Briefcase },
+    { number: '200+', label: 'Businesses Still Growing With Us', icon: Handshake },
+    { number: '24/7', label: "Support — Because Business Doesn't Sleep", icon: Zap },
   ]
 
   const values = [
@@ -17,64 +17,64 @@ export default function AboutPage() {
       icon: Rocket,
       title: 'Innovation',
       description:
-        'We build future-ready digital solutions with modern technologies and smart business strategies.',
+        "We Never Use Yesterday's Strategy — Technology evolves every 6 months. We stay ahead so your business always has the edge — not the catch-up.",
     },
     {
       icon: Handshake,
       title: 'Customer Focus',
       description:
-        'Your growth and satisfaction are always our top priorities in every project.',
+        "Your Win Is Our Only Goal — We don't celebrate finishing a project. We celebrate when your sales go up and your business thrives.",
     },
     {
       icon: Target,
       title: 'Excellence',
       description:
-        'We deliver premium quality work for attention to detail and high performance.',
+        "Good Enough Is Never Enough — Every design, every post, every line of code passes our quality filter. If we wouldn't be proud to show it — you won't see it.",
     },
     {
       icon: Shield,
       title: 'Reliability',
       description:
-        'Businesses trust us because we provide dependable and scalable solutions.',
+        'We Do What We Say — Every Single Time — Deadlines are not suggestions. When we commit to something, consider it done.',
     },
     {
       icon: Eye,
       title: 'Creativity',
       description:
-        'We transform unique ideas into engaging digital experiences that stand out.',
+        "We Don't Copy Trends — We Start Them — Your brand deserves original thinking. We bring fresh, custom ideas to every brief.",
     },
     {
       icon: Zap,
       title: 'Growth',
       description:
-        'Our goal is to help businesses grow faster through smart digital transformation.',
+        "We Think Like Your Co-Founder — We're not a vendor you email once a month. We are embedded in your growth — proactive, invested, and committed.",
     },
   ]
 
   const whyChooseUs = [
     {
       icon: Monitor,
-      title: 'Expert Developers',
+      title: "A Team That's Done This 500+ Times",
       description:
-        'Professional developers with modern tech expertise and real-world experience.',
+        'Our developers, designers, and marketers have delivered across every industry. Your project is in expert hands from day one.',
     },
     {
       icon: Clock,
-      title: 'On-Time Delivery',
+      title: 'Deadlines Are Sacred Here',
       description:
-        'We deliver high-quality projects on time without compromising performance.',
+        "We've delivered 500+ projects. We know how to plan, execute, and deliver — without last-minute excuses or surprises.",
     },
     {
       icon: Headphones,
-      title: 'Dedicated Support',
+      title: 'Someone Who Actually Picks Up',
       description:
-        'Friendly support team available to guide and help you anytime.',
+        'Your dedicated account manager knows your business. One call or WhatsApp message — and a real person who knows the answer responds.',
     },
     {
       icon: Shield,
-      title: 'Secure Solutions',
+      title: 'Your Business Data Is Safe With Us',
       description:
-        'Security-focused systems that protect your business and customer data.',
+        'Enterprise-level security protocols on every website, app, and platform we build or manage. Non-negotiable.',
     },
   ]
 
@@ -101,34 +101,36 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center">
           <ScrollReveal>
             <div className="inline-flex items-center rounded-full border border-white/10 bg-white/10 px-5 py-2 text-sm font-medium text-[#B5CC00] backdrop-blur-xl">
-              About Zayvora Tech
+              The Digital Growth Partner Businesses Actually Stay With
             </div>
 
             <h1 className="mt-6 text-5xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              Building The Future With{' '}
+              We&apos;re Not Just Another Agency.{' '}
               <span className="bg-gradient-to-r from-[#B5CC00] to-[#8C52FF] bg-clip-text text-transparent">
-                Smart Digital Solutions
+                We&apos;re Your Digital Department.
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/70">
-              We help businesses transform ideas into scalable digital experiences through modern technology, innovation, and growth-focused solutions.
+              Founded by Jawad Khan, Zayvora Tech was built with one mission: to make sure no great business ever fails
+              because of a weak online presence.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
                 href="https://wa.me/923235517140"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1EBEA5] px-8 py-4 font-bold text-white shadow-2xl transition-all duration-300 hover:scale-105"
               >
-                WhatsApp Us
+                Say Hello on WhatsApp
               </a>
 
               <Link
                 href="/contact"
                 className="rounded-2xl border border-white/10 bg-white/10 px-8 py-4 font-bold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
               >
-                Contact Us
+                Talk to Our Team
               </Link>
             </div>
           </ScrollReveal>
@@ -169,7 +171,8 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-lg leading-8 text-white/70">
-                Our mission is to empower businesses with innovative digital solutions that improve growth, efficiency, and online success through modern technology and smart strategies.
+                To eliminate every digital obstacle standing between great entrepreneurs and their customers — so they can
+                focus on building, while we handle the world seeing them.
               </p>
             </div>
           </ScrollReveal>
@@ -185,7 +188,8 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-lg leading-8 text-white/70">
-                We envision a future where businesses of every size can leverage technology to unlock their full potential and create long-lasting digital impact.
+                A world where no entrepreneur loses sleep over digital marketing, broken websites, dead stores, or
+                invisible social media — because Zayvora Tech handles all of it. Permanently.
               </p>
             </div>
           </ScrollReveal>
@@ -197,16 +201,12 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4">
 
           <div className="mb-16 text-center">
-            <h2 className="text-5xl font-black">
-              Our{' '}
+            <h2 className="text-3xl font-black sm:text-4xl lg:text-5xl">
+              The Standards We Hold Ourselves To —{' '}
               <span className="bg-gradient-to-r from-[#B5CC00] to-[#8C52FF] bg-clip-text text-transparent">
-                Core Values
+                Every Project. Every Client. Every Day.
               </span>
             </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-white/60">
-              The principles that drive our innovation and commitment to client success.
-            </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -238,13 +238,9 @@ export default function AboutPage() {
 
           <div className="mb-16 text-center">
             <h2 className="text-5xl font-black">
-              Why Choose{' '}
-              <span className="text-[#B5CC00]">Zayvora Tech</span>
+              What You Actually Get When You{' '}
+              <span className="text-[#B5CC00]">Work With Us</span>
             </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-white/60">
-              We combine innovation, creativity, and technical excellence to deliver premium digital experiences.
-            </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -274,12 +270,12 @@ export default function AboutPage() {
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
 
-          <h2 className="text-5xl font-black text-white">
-            Ready To Build Something Amazing?
+          <h2 className="text-4xl font-black text-white sm:text-5xl">
+            Let&apos;s Build Something That Actually Grows Your Business.
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">
-            Let’s create powerful digital solutions that grow your business and help you stand out online.
+            You&apos;ve read about who we are. Now let&apos;s talk about what we can do for you — specifically.
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-5">
@@ -287,14 +283,14 @@ export default function AboutPage() {
               href="/contact"
               className="rounded-2xl bg-black px-8 py-4 font-bold text-white transition-all duration-300 hover:scale-105"
             >
-              Get Started
+              Get My Free Strategy Session
             </Link>
 
             <Link
               href="/services"
               className="rounded-2xl border border-white/20 bg-white/10 px-8 py-4 font-bold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20"
             >
-              Our Services
+              See Our Services →
             </Link>
           </div>
         </div>

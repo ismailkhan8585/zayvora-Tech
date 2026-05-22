@@ -1,4 +1,20 @@
+import type { Metadata } from 'next'
 import ContactSection from '@/components/home/ContactSection'
+
+export const metadata: Metadata = {
+  title: 'Talk to Us | Zayvora Tech',
+  description:
+    "Contact Zayvora Tech — Pakistan's complete digital growth agency. Get a free strategy call or WhatsApp us directly. We respond within 2–4 hours.",
+  openGraph: {
+    title: 'Talk to Us | Zayvora Tech',
+    description:
+      "Contact Zayvora Tech — Pakistan's complete digital growth agency. Get a free strategy call or WhatsApp us directly. We respond within 2–4 hours.",
+    url: 'https://www.zayvoratech.com/contact',
+    siteName: 'Zayvora Tech',
+    locale: 'en_US',
+    type: 'website',
+  },
+}
 
 export default function ContactPage() {
   return (
@@ -17,9 +33,10 @@ export default function ContactPage() {
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#0D1B3E]/30 rounded-full blur-3xl"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-8 md:py-12 relative z-10">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white">Get In Touch</h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white">Let&apos;s Talk About Growing Your Business.</h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-white/90 leading-relaxed">
-            Have a project in mind? Let's discuss how we can help bring your ideas to life with cutting-edge technology solutions.
+            You don&apos;t need to have everything figured out. Just tell us where you are today and where you want to
+            be. We&apos;ll handle the rest.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 justify-center">
@@ -44,7 +61,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <ContactSection />
+      <ContactSection variant="contact" />
     </main>
   )
 }

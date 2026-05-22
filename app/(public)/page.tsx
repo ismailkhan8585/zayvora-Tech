@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import HeroSection from '@/components/home/HeroSection'
 import { SectionSeparator } from '@/components/home/ScrollReveal'
@@ -31,65 +32,26 @@ const ContactSection = dynamic(() => import('@/components/home/ContactSection'),
   loading: () => <div className="min-h-[320px] bg-slate-100 animate-pulse rounded-3xl" />,
 })
 
+const ReviewsSection = dynamic(() => import('@/components/home/ReviewsSection'), {
+  loading: () => <div className="min-h-[280px] bg-slate-100 animate-pulse rounded-3xl" />,
+})
+
 export const revalidate = 60
 
-// Default IT services
-const defaultServices = [
-  {
-    id: '1',
-    title: 'Web Development',
-    description: 'Custom websites and web applications built with modern technologies. We create responsive, scalable, and secure web solutions tailored to your business needs.',
-    shortDescription: 'Custom websites & web apps',
-    icon: 'fa-code',
-    features: ['Custom Websites', 'Web Applications', 'E-commerce Solutions', 'CMS Development'],
-    imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+export const metadata: Metadata = {
+  title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads & E-Commerce Stores",
+  description:
+    "Stop losing customers to competitors with inferior products. Zayvora Tech is Pakistan's complete digital growth team — websites, stores, ads, social media, branding & more. One team. One fee. Real results.",
+  openGraph: {
+    title: "Zayvora Tech | Pakistan's #1 Digital Growth Partner — Websites, Ads & E-Commerce Stores",
+    description:
+      "Stop losing customers to competitors with inferior products. Zayvora Tech is Pakistan's complete digital growth team — websites, stores, ads, social media, branding & more. One team. One fee. Real results.",
+    url: 'https://www.zayvoratech.com',
+    siteName: 'Zayvora Tech',
+    locale: 'en_US',
+    type: 'website',
   },
-  {
-    id: '2',
-    title: 'App Development',
-    description: 'Native and cross-platform mobile applications for iOS and Android. We build user-friendly apps that engage your customers and streamline business operations.',
-    shortDescription: 'iOS & Android apps',
-    icon: 'fa-mobile-alt',
-    features: ['iOS Development', 'Android Development', 'Cross-platform Apps', 'App Maintenance'],
-    imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: '3',
-    title: 'UI/UX Design',
-    description: 'User-centered design that creates seamless digital experiences. Our design team crafts intuitive interfaces that delight users and drive engagement.',
-    shortDescription: 'User-centered design',
-    icon: 'fa-paint-brush',
-    features: ['UI Design', 'UX Research', 'Wireframing', 'Prototyping'],
-    imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: '4',
-    title: 'Cloud Solutions',
-    description: 'Cloud migration, infrastructure setup, and management services. We help businesses leverage the power of cloud computing for scalability and cost-efficiency.',
-    shortDescription: 'Cloud computing services',
-    icon: 'fa-cloud',
-    features: ['Cloud Migration', 'AWS/Azure/GCP', 'Cloud Security', 'DevOps'],
-    imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: '5',
-    title: 'IT Consulting',
-    description: 'Strategic technology advice and digital transformation consulting. We help businesses identify opportunities and implement effective IT solutions.',
-    shortDescription: 'Strategic tech advice',
-    icon: 'fa-lightbulb',
-    features: ['Digital Strategy', 'Technology Audit', 'Process Automation', 'IT Roadmapping'],
-    imageUrl: 'https://images.unsplash.com/photo-1556767576-5ec41e3239ea?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: '6',
-    title: 'Software Maintenance',
-    description: 'Ongoing support and maintenance for your software applications. We ensure your systems remain secure, updated, and performing optimally.',
-    shortDescription: 'Ongoing support & updates',
-    icon: 'fa-tools',
-    features: ['Bug Fixes', 'Security Updates', 'Performance Optimization', 'Feature Enhancements'],
-    imageUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
-  },
-]
+}
 
 // Default team members
 const defaultTeam = [
@@ -174,56 +136,44 @@ const defaultProjects = [
 ]
 
 export default async function HomePage() {
-  let services = defaultServices
+  let services: any[] = []
   let team = defaultTeam
   let projects = defaultProjects
   let testimonials: any[] = []
 
-  // Check database availability and fetch data
-  let dbAvailable = false
+  // Fetch data from database
   try {
-    // First verify we can query the database
-    await prisma.$queryRaw`SELECT 1`
-    dbAvailable = true
-  } catch (error) {
-    console.log('Database not available - using default data')
-  }
+    const [dbServices, dbTeam, dbProjects, dbTestimonials] = await Promise.all([
+      prisma.service.findMany({ 
+        where: { active: true }, 
+        include: {
+          childServices: {
+            where: { active: true },
+            orderBy: { order: 'asc' }
+          }
+        },
+        orderBy: { order: 'asc' } 
+      }),
+      prisma.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
+      prisma.project.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
+      prisma.testimonial.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
+    ])
 
-  if (dbAvailable) {
-    try {
-      const [dbServices, dbTeam, dbProjects, dbTestimonials] = await Promise.all([
-        prisma.service.findMany({ 
-          where: { active: true }, 
-          include: {
-            childServices: {
-              where: { active: true },
-              orderBy: { order: 'asc' }
-            }
-          },
-          orderBy: { order: 'asc' } 
-        }),
-        prisma.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
-        prisma.project.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
-        prisma.testimonial.findMany({ where: { active: true }, orderBy: { order: 'asc' } }),
-      ])
-
-      // Use database data if available
-      if (dbServices && dbServices.length > 0) {
-        services = dbServices as any
-      }
-      if (dbTeam && dbTeam.length > 0) {
-        team = dbTeam as any
-      }
-      if (dbProjects && dbProjects.length > 0) {
-        projects = dbProjects as any
-      }
-      if (dbTestimonials) {
-        testimonials = dbTestimonials as any
-      }
-    } catch (error) {
-      console.error('Database query error:', error)
-      console.log('Using default data - database query failed')
+    // Use database data if available
+    if (dbServices && dbServices.length > 0) {
+      services = dbServices as any
     }
+    if (dbTeam && dbTeam.length > 0) {
+      team = dbTeam as any
+    }
+    if (dbProjects && dbProjects.length > 0) {
+      projects = dbProjects as any
+    }
+    if (dbTestimonials) {
+      testimonials = dbTestimonials as any
+    }
+  } catch (error) {
+    console.error('Database query error:', error)
   }
 
   return (
@@ -248,11 +198,21 @@ export default async function HomePage() {
         
         <WhyChooseUs />
         <PricingSection />
-        {/* <SectionSeparator />
-        
-        <ProjectsSection projects={projects as any} />
-        <SectionSeparator /> */}
-        
+        <ReviewsSection
+          reviews={
+            testimonials.length > 0
+              ? (testimonials as any[]).map((t) => ({
+                  id: t.id,
+                  name: t.name,
+                  role: t.role,
+                  company: t.company,
+                  content: t.content,
+                  imageUrl: t.imageUrl || '',
+                  rating: t.rating ?? 5,
+                }))
+              : []
+          }
+        />
         <ContactSection />
         
       </div>

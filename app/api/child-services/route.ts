@@ -19,8 +19,7 @@ export async function GET(request: NextRequest) {
         parentService: {
           select: {
             id: true,
-            title: true,
-            icon: true
+            title: true
           }
         }
       },

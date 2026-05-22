@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await authenticateAdminRequest(request)
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const { id } = await params
   try {
     const service = await prisma.service.findUnique({
@@ -28,15 +32,15 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
 
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   try {
     const body = await request.json()
-    const { title, description, shortDescription, icon, features, active, order, imageUrl } = body
+    const { title, description, shortDescription, features, active, order, imageUrl } = body
 
     const service = await prisma.service.update({
       where: { id },
@@ -44,7 +48,6 @@ export async function PUT(
         title,
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
-        icon: icon || null,
         features: features || [],
         imageUrl: imageUrl || '',
         order: order || 0,
@@ -64,9 +67,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
 
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

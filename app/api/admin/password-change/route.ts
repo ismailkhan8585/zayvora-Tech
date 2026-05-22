@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 import { sendOTPEmail } from '@/lib/email'
 import { 
@@ -19,8 +18,8 @@ import bcrypt from 'bcryptjs'
 export async function POST(request: NextRequest) {
   try {
     // Verify admin session
-    const session = await getServerSession(authOptions)
-    if (!session || session.user.role !== 'ADMIN') {
+    const session = await authenticateAdminRequest(request)
+    if (!session) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
@@ -30,7 +29,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { action, newPassword, confirmPassword, otp, sessionToken } = body
 
-    const adminEmail = session.user.email
+    const adminEmail = session.email
 
     if (!adminEmail) {
       return NextResponse.json(

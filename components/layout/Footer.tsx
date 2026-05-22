@@ -7,11 +7,21 @@ import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone, ChevronRig
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = [
+  const companyLinks = [
+    { href: '/founder', label: 'Our Founder' },
+    { href: '/case-studies', label: 'Case Studies' },
+    { href: '/testimonials', label: 'Client Reviews' },
+    { href: '/careers', label: 'Careers' },
+    { href: '/faq', label: 'FAQ' },
+    
+  ];
+
+  const quickLinks = [
     { href: '/', label: 'Home' },
-    { href: '/jobs', label: 'Jobs' },
-    { href: '/apply', label: 'Apply Now' },
+    { href: '/services', label: 'Services' },
+    { href: '/pricing', label: 'Pricing' },
     { href: '/about', label: 'About Us' },
+    { href: '/contact', label: 'Talk to Us' },
   ];
 
   const serviceLinks = [
@@ -23,9 +33,9 @@ export default function Footer() {
   ];
 
  const contactInfo = [
-  { icon: Mail, label: 'careers@zayvora.com', href: 'mailto:careers@zayvora.com' },
+  { icon: Mail, label: 'hello@zayvoratech.com', href: 'mailto:hello@zayvoratech.com' },
   { icon: Phone, label: '+923235517140', href: 'tel:+923235517140' },
-  { icon: MapPin, label: 'Remote / Worldwide', href: null },
+  { icon: MapPin, label: 'Pakistan-Based. Serving Clients Worldwide.', href: null },
 ];
 
  const socialLinks = [
@@ -38,7 +48,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#371c52] text-white w-full" style={{ backgroundColor: '#371c52' }}>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -51,11 +61,15 @@ export default function Footer() {
                   className="object-contain"
                 />
               </div>
-              <span className="text-xl font-bold">Zayvora TalentSphere</span>
+              <span className="text-xl font-bold">Zayvora Tech</span>
             </div>
+            <p className="text-white/80 text-sm leading-relaxed mb-3">
+              Your Business. Our Obsession. Pakistan&apos;s most complete digital growth agency — websites, stores,
+              ads, branding, content, and more. One team. One fee. Real results.
+            </p>
             <p className="text-white/60 text-sm leading-relaxed mb-4">
-              The talent acquisition and workforce platform of Zayvora Tech. 
-              Connecting skilled professionals with real business opportunities.
+              Zayvora TalentSphere — Connecting Pakistan&apos;s top digital professionals with businesses that need
+              them. Find talent. Find opportunity. Find growth.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((item, index) => (
@@ -73,17 +87,16 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Quick Links</h3>
+            <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Company</h3>
             <ul className="space-y-3">
-              {footerLinks.map((item) => (
+              {companyLinks.map((item) => (
                 <li key={item.href}>
-                  <Link 
-                    href={item.href} 
-                    className="text-white/60 hover:text-[#b5cc00] transition-colors text-sm flex items-center gap-1 group"
+                  <Link
+                    href={item.href}
+                    className="text-white/70 hover:text-[#b5cc00] transition-colors text-sm flex items-center gap-2"
                   >
-                    <ChevronRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    <ChevronRight className="w-3 h-3" />
                     {item.label}
                   </Link>
                 </li>
@@ -91,14 +104,30 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Explore</h3>
+            <ul className="space-y-3">
+              {quickLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-white/70 hover:text-[#b5cc00] transition-colors text-sm flex items-center gap-2"
+                  >
+                    <ChevronRight className="w-3 h-3" />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div>
             <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Our Services</h3>
             <ul className="space-y-3">
               {serviceLinks.map((item, index) => (
                 <li key={index}>
-                  <Link 
-                    href={item.href} 
+                  <Link
+                    href={item.href}
                     className="text-white/60 hover:text-[#b5cc00] transition-colors text-sm flex items-center gap-1 group"
                   >
                     <ChevronRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
@@ -109,7 +138,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h3 className="text-lg font-semibold mb-4 text-[#b5cc00]">Contact Info</h3>
             <ul className="space-y-3">
@@ -126,13 +154,11 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            
-            {/* CTA Button */}
             <a
               href="/contact"
               className="inline-flex items-center mt-6 px-5 py-2.5 bg-gradient-to-r from-[#b5cc00] to-[#7b2fbe] text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 text-sm"
             >
-              <span>Get a Quote</span>
+              <span>Get Free Strategy Call</span>
               <ChevronRight className="w-4 h-4 ml-2" />
             </a>
           </div>
@@ -142,8 +168,9 @@ export default function Footer() {
         <div 
           className="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4"
         >
-          <p className="text-white/40 text-sm">
-            &copy; {currentYear} Zayvora Tech. All rights reserved.
+          <p className="text-white/40 text-sm text-center md:text-left">
+            &copy; {currentYear} Zayvora Tech. All rights reserved. Crafted with precision in Pakistan. Serving clients
+            worldwide.
           </p>
           <div className="flex items-center gap-4">
             <Link href="#" className="text-white/40 hover:text-[#b5cc00] transition-colors text-sm">

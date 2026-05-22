@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -7,6 +8,39 @@ export const revalidate = 60
 
 interface Props {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  try {
+    const service = await prisma.service.findUnique({
+      where: { id },
+      select: { title: true, description: true },
+    })
+    if (!service) {
+      return {
+        title: 'Service | Zayvora Tech',
+        description: 'Explore digital growth services from Zayvora Tech.',
+      }
+    }
+    const desc =
+      service.description?.replace(/\s+/g, ' ').trim().slice(0, 155) ||
+      `${service.title} — delivered by Pakistan’s full-service digital growth partner, Zayvora Tech.`
+    return {
+      title: `${service.title} | Zayvora Tech`,
+      description: desc,
+      openGraph: {
+        title: `${service.title} | Zayvora Tech`,
+        description: desc,
+        url: `https://www.zayvoratech.com/services/${id}`,
+        siteName: 'Zayvora Tech',
+        locale: 'en_US',
+        type: 'website',
+      },
+    }
+  } catch {
+    return { title: 'Services | Zayvora Tech' }
+  }
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -111,7 +145,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   className="group relative px-8 py-3.5 md:px-10 md:py-4 bg-gradient-to-r from-[#8C52FF] to-[#AB80FF] text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-[#8C52FF]/40 hover:-translate-y-1 transform shadow-lg flex items-center gap-2.5 w-full sm:w-auto justify-center"
                 >
                   <i className="fas fa-envelope text-lg"></i>
-                  <span>Get Quote</span>
+                  <span>Get Free Strategy Call</span>
                   <i className="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
                 </Link>
                 <Link

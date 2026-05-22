@@ -1,18 +1,24 @@
 import { prisma } from '@/lib/prisma'
 import BlogList from '@/components/blog/BlogList'
+import BlogNewsletter from '@/components/blog/BlogNewsletter'
 
 // Revalidate every 60 seconds for blog list
 export const revalidate = 60
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Blog | Zayvora Tech',
-  description: 'Read the latest insights on strategy, development, and growth for your next project.',
+  title: 'Growth Blog | Zayvora Tech',
+  description:
+    "Real digital growth strategies from Zayvora Tech — Pakistan's complete digital agency. Actionable advice on social media, e-commerce, ads, and web development.",
   keywords: 'blog, technology, insights, business growth, web development',
   openGraph: {
-    title: 'Blog | Zayvora Tech',
-    description: 'Read the latest insights on strategy, development, and growth for your next project.',
+    title: 'Growth Blog | Zayvora Tech',
+    description:
+      "Real digital growth strategies from Zayvora Tech — Pakistan's complete digital agency. Actionable advice on social media, e-commerce, ads, and web development.",
     type: 'website',
+    url: 'https://www.zayvoratech.com/blog',
+    locale: 'en_US',
+    siteName: 'Zayvora Tech',
   },
 }
 
@@ -51,23 +57,23 @@ export default async function BlogPage() {
         {/* HEADER CARD */}
         <div className="mb-12 rounded-3xl bg-white/5 border border-white/10 p-10 backdrop-blur-md shadow-lg">
           <div className="max-w-3xl">
-            
             <p className="text-sm font-semibold uppercase tracking-widest text-[#B5CC00]">
-              Blog
+              The Zayvora Tech Growth Blog
             </p>
 
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl leading-tight">
-              Latest insights for your business.
+              Insights That Actually Help You Grow Your Business Online.
             </h1>
 
             <p className="mt-4 text-lg leading-8 text-white/70">
-              Browse published posts on strategy, development, and growth for your next project.
+              No fluff. No theory. Just real, actionable advice from a team that runs digital growth for businesses every
+              single day.
             </p>
-
           </div>
         </div>
 
         <BlogList blogs={blogs} />
+        <BlogNewsletter />
       </div>
     </main>
   )

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -7,6 +8,36 @@ export const revalidate = 60
 
 interface Props {
   params: Promise<{ id: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  try {
+    const project = await prisma.project.findUnique({
+      where: { id },
+      select: { title: true, description: true, clientName: true, category: true },
+    })
+    if (!project) {
+      return { title: 'Project | Zayvora Tech', description: 'Case study from Zayvora Tech.' }
+    }
+    const desc =
+      project.description?.replace(/\s+/g, ' ').trim().slice(0, 155) ||
+      `${project.title}${project.clientName ? ` for ${project.clientName}` : ''} — ${project.category ?? 'digital'} work by Zayvora Tech.`
+    return {
+      title: `${project.title} | Zayvora Tech Portfolio`,
+      description: desc,
+      openGraph: {
+        title: `${project.title} | Zayvora Tech`,
+        description: desc,
+        url: `https://www.zayvoratech.com/projects/${id}`,
+        siteName: 'Zayvora Tech',
+        locale: 'en_US',
+        type: 'website',
+      },
+    }
+  } catch {
+    return { title: 'Our Work | Zayvora Tech' }
+  }
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

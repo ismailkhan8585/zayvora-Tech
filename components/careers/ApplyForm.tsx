@@ -102,144 +102,171 @@ export default function ApplyForm({ jobId, jobTitle }: ApplyFormProps) {
   }
 
   return (
-    <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-8 shadow-xl">
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold text-slate-900">Apply for this role</h2>
-        <p className="mt-2 text-sm text-slate-600">Complete the form below and our recruitment team will get in touch.</p>
-      </div>
-
-      <form className="space-y-5" onSubmit={handleSubmit}>
+    <form className="space-y-6" onSubmit={handleSubmit}>
+      {/* Required Fields */}
+      <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">Full name</span>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Full name <span className="text-red-500">*</span>
+            </label>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
               placeholder="Muhammad Abdullah"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
+              required
             />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">Phone</span>
+          </div>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Phone <span className="text-red-500">*</span>
+            </label>
             <input
               type="tel"
               name="phone"
               value={form.phone}
               onChange={handleChange}
               placeholder="+923235517140"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
+              required
             />
-          </label>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">Email</span>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Email <span className="text-red-500">*</span>
+            </label>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={handleChange}
               placeholder="abdullah032518@gmail.com"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
+              required
             />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">Address</span>
+          </div>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Address <span className="text-red-500">*</span>
+            </label>
             <input
               type="text"
               name="address"
               value={form.address}
               onChange={handleChange}
               placeholder="UMT, Johar Town, Lahore"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
+              required
             />
-          </label>
+          </div>
         </div>
+      </div>
 
+      {/* Optional Fields */}
+      <div className="space-y-4 border-t border-slate-200 pt-6">
+        <p className="text-sm font-medium text-slate-700">Professional Links (Optional)</p>
+        
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">LinkedIn</span>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-600">LinkedIn</label>
             <input
-              type="text"
+              type="url"
               name="linkedin"
               value={form.linkedin}
               onChange={handleChange}
               placeholder="linkedin.com/in/your-profile"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
             />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-slate-700">GitHub</span>
+          </div>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-600">GitHub</label>
             <input
-              type="text"
+              type="url"
               name="github"
               value={form.github}
               onChange={handleChange}
               placeholder="github.com/yourhandle"
-              className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
             />
-          </label>
+          </div>
         </div>
 
-        <label className="block">
-          <span className="text-sm font-medium text-slate-700">Portfolio</span>
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-slate-600">Portfolio</label>
           <input
-            type="text"
+            type="url"
             name="portfolio"
             value={form.portfolio}
             onChange={handleChange}
             placeholder="portfolio.zayvoratech.com"
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
           />
-        </label>
+        </div>
 
-        <label className="block">
-          <span className="text-sm font-medium text-slate-700">Facebook</span>
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-slate-600">Facebook</label>
           <input
-            type="text"
+            type="url"
             name="facebook"
             value={form.facebook}
             onChange={handleChange}
             placeholder="facebook.com/yourprofile"
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
           />
-        </label>
+        </div>
+      </div>
 
-        <label className="block">
-          <span className="text-sm font-medium text-slate-700">Short introduction</span>
+      {/* Text Areas */}
+      <div className="space-y-4 border-t border-slate-200 pt-6">
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-slate-700">Tell us about yourself</label>
           <textarea
             name="intro"
             value={form.intro}
             onChange={handleChange}
             rows={3}
             placeholder="Tell us why you are a great fit for this role"
-            className="mt-2 w-full rounded-3xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+            className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
           />
-        </label>
+        </div>
 
-        <label className="block">
-          <span className="text-sm font-medium text-slate-700">Application details</span>
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-slate-700">Additional information</label>
           <textarea
             name="description"
             value={form.description}
             onChange={handleChange}
             rows={4}
             placeholder="Add any experience, availability, or additional context for the hiring team"
-            className="mt-2 w-full rounded-3xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20"
+            className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/20 hover:border-slate-400"
           />
-        </label>
+        </div>
+      </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex w-full items-center justify-center rounded-full bg-[#8C52FF] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#7B2FBE] disabled:cursor-not-allowed disabled:bg-slate-400"
-        >
-          {loading ? 'Submitting application...' : `Apply for ${jobTitle}`}
-        </button>
-      </form>
-    </div>
+      {/* Submit Button */}
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#8C52FF] to-[#A2B52A] px-6 py-4 text-sm font-semibold text-white transition-all hover:from-[#7B2FBE] hover:to-[#91A02A] hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
+      >
+        {loading ? (
+          <>
+            <svg className="animate-spin -ml-1 mr-3 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Submitting application...
+          </>
+        ) : (
+          `Apply for ${jobTitle}`
+        )}
+      </button>
+    </form>
   )
 }

@@ -27,7 +27,7 @@ async function main() {
       create: {
         id: 'hero-1',
         title: 'Transform Your Digital Vision Into Reality',
-        subtitle: 'Innovating Tomorrow, Today',
+        subtitle: 'Your Business. Our Obsession.',
         description: 'We deliver cutting-edge IT solutions that empower businesses to thrive in the digital age',
         imageUrl: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=80',
         buttonText: 'Get Started',

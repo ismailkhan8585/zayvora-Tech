@@ -4,7 +4,12 @@
 import { useState } from 'react'
 import { useNotification } from '@/context/NotificationContext'
 
-export default function ContactSection() {
+type ContactSectionProps = {
+  /** Use dedicated copy for /contact vs homepage */
+  variant?: 'default' | 'contact'
+}
+
+export default function ContactSection({ variant = 'default' }: ContactSectionProps) {
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
@@ -93,8 +98,8 @@ export default function ContactSection() {
     {
       icon: 'fa-envelope',
       title: 'Email Us',
-      value: 'zayvorastore5@gmail.com',
-      link: 'mailto:zayvorastore5@gmail.com',
+      value: 'hello@zayvoratech.com',
+      link: 'mailto:hello@zayvoratech.com',
       color: '#8C52FF'
     },
     {
@@ -114,18 +119,24 @@ export default function ContactSection() {
     {
       icon: 'fa-map-marker-alt',
       title: 'Location',
-      value: 'Middle East',
+      value: 'Pakistan-Based. Serving Clients Worldwide.',
       link: '#',
       color: '#8C52FF'
     }
   ]
 
-  // Business hours
-  const hours = [
-    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM' },
-    { day: 'Saturday', hours: '10:00 AM - 4:00 PM' },
-    { day: 'Sunday', hours: 'Closed' }
-  ]
+  const hours =
+    variant === 'contact'
+      ? [
+          { day: 'Monday–Friday', hours: '9:00 AM – 6:00 PM (We are usually online before 9 too)' },
+          { day: 'Saturday', hours: '10:00 AM – 4:00 PM' },
+          { day: 'Sunday', hours: 'Closed (But WhatsApp us — we often check in)' },
+        ]
+      : [
+          { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM' },
+          { day: 'Saturday', hours: '10:00 AM - 4:00 PM' },
+          { day: 'Sunday', hours: 'Closed' },
+        ]
 
   return (
     <section id="contact" className="py-16 md:py-24 lg:py-28 bg-white/10 backdrop-blur-sm relative overflow-hidden">
@@ -142,18 +153,27 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Intro - Enhanced with more professional content */}
         <div className="text-center mb-12 md:mb-16">
-          
-          
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-4">
-            Let's <span className="text-[#A2B52A] relative inline-block">Connect
-              <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#A2B52A]/30 rounded-full"></span>
-            </span>
-          </h2>
-          
-          <p className="text-lg md:text-xl text-[#3A3A3A]/80 max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your business with innovative IT solutions? 
-            Reach out to us today and let's discuss how we can help you achieve your goals.
-          </p>
+          {variant === 'contact' ? (
+            <>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-4">
+                Drop Us a Message — We Respond Within 2–4 Hours
+              </h2>
+            </>
+          ) : (
+            <>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-4">
+                Ready to Stop Being the{' '}
+                <span className="text-[#A2B52A] relative inline-block">
+                  Best-Kept Secret in Your Industry?
+                  <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#A2B52A]/30 rounded-full"></span>
+                </span>
+              </h2>
+              <p className="text-lg md:text-xl text-[#3A3A3A]/80 max-w-3xl mx-auto leading-relaxed">
+                Every day you wait, your competitors are getting found online — and taking your customers. Let&apos;s fix
+                that today.
+              </p>
+            </>
+          )}
         </div>
 
       
@@ -163,16 +183,29 @@ export default function ContactSection() {
           {/* Contact Form - Takes 2 columns */}
           <div className="lg:col-span-2">
             <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-[#8C52FF]/20 p-6 md:p-8">
-              <h3 className="text-2xl font-bold text-[#3A3A3A] mb-6">
-                Send Us a Message
-              </h3>
+              {variant === 'contact' ? null : (
+                <h3 className="text-2xl font-bold text-[#3A3A3A] mb-3">Send Us a Message</h3>
+              )}
+              <p className="mb-6 text-sm leading-relaxed text-[#3A3A3A]/75 md:text-base">
+                {variant === 'contact' ? (
+                  <>
+                    Whether you need a full digital package or just have a quick question — we are here. Fill in the
+                    form and a real human from our team will get back to you fast.
+                  </>
+                ) : (
+                  <>
+                    Tell us about your business and your goals. We&apos;ll respond within 2–4 hours with a personalized
+                    recommendation — completely free.
+                  </>
+                )}
+              </p>
               
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                      Full Name <span className="text-[#8C52FF]">*</span>
+                      Your Full Name <span className="text-[#8C52FF]">*</span>
                     </label>
                     <input
                       type="text"
@@ -182,14 +215,22 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
-                      placeholder="John Doe"
+                      placeholder="Your full name"
                     />
                   </div>
 
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                      Email Address <span className="text-[#8C52FF]">*</span>
+                      {variant === 'contact' ? (
+                        <>
+                          Your Best Email (we&apos;ll reply here) <span className="text-[#8C52FF]">*</span>
+                        </>
+                      ) : (
+                        <>
+                          Your Best Email Address (we reply here) <span className="text-[#8C52FF]">*</span>
+                        </>
+                      )}
                     </label>
                     <input
                       type="email"
@@ -199,7 +240,7 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
-                      placeholder="john@company.com"
+                      placeholder="you@yourbusiness.com"
                     />
                   </div>
                 </div>
@@ -208,7 +249,7 @@ export default function ContactSection() {
                   {/* Phone */}
                   <div>
                     <label htmlFor="phone" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                      Phone Number
+                      WhatsApp / Phone Number
                     </label>
                     <input
                       type="tel"
@@ -224,7 +265,7 @@ export default function ContactSection() {
                   {/* Company */}
                   <div>
                     <label htmlFor="company" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                      Company Name
+                      Your Business or Brand Name
                     </label>
                     <input
                       type="text"
@@ -233,7 +274,7 @@ export default function ContactSection() {
                       value={formData.company}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 bg-gray-50"
-                      placeholder="Your Company"
+                      placeholder="Your business or brand"
                     />
                   </div>
                 </div>
@@ -241,7 +282,7 @@ export default function ContactSection() {
                 {/* Service Interested In */}
                 <div>
                   <label htmlFor="service" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                    Service Interested In
+                    What Do You Need Help With?
                   </label>
                   <select
                     id="service"
@@ -260,7 +301,16 @@ export default function ContactSection() {
                 {/* Message */}
                 <div>
                   <label htmlFor="message" className="block text-sm font-semibold text-[#3A3A3A] mb-2">
-                    Message <span className="text-[#8C52FF]">*</span>
+                    {variant === 'contact' ? (
+                      <>
+                        Tell us about your business and your goals — the more detail, the better we can help{' '}
+                        <span className="text-[#8C52FF]">*</span>
+                      </>
+                    ) : (
+                      <>
+                        Tell us about your business and goals <span className="text-[#8C52FF]">*</span>
+                      </>
+                    )}
                   </label>
                   <textarea
                     id="message"
@@ -270,7 +320,11 @@ export default function ContactSection() {
                     onChange={handleChange}
                     rows={5}
                     className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#8C52FF] focus:ring-2 focus:ring-[#8C52FF]/10 transition-all duration-300 resize-none bg-gray-50"
-                    placeholder="Tell us about your project, requirements, or any questions you have..."
+                    placeholder={
+                      variant === 'contact'
+                        ? 'Share your goals, timeline, and any context that helps us help you…'
+                        : 'Share your goals, timeline, and what success looks like for you...'
+                    }
                   />
                 </div>
 
@@ -289,7 +343,7 @@ export default function ContactSection() {
                     ) : (
                       <>
                         <i className="fas fa-paper-plane mr-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        Send Message
+                        Send My Message →
                       </>
                     )}
                   </button>
@@ -308,12 +362,17 @@ export default function ContactSection() {
               </h3>
               <div className="space-y-3">
                 {hours.map((item, index) => (
-                  <div key={index} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
-                    <span className="text-[#3A3A3A]/70">{item.day}</span>
-                    <span className="font-semibold text-[#3A3A3A]">{item.hours}</span>
+                  <div key={index} className="flex flex-col gap-1 border-b border-gray-100 py-3 last:border-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <span className="text-[#3A3A3A]/70 shrink-0">{item.day}</span>
+                    <span className="font-semibold text-[#3A3A3A] text-right sm:max-w-[65%]">{item.hours}</span>
                   </div>
                 ))}
               </div>
+              {variant === 'contact' && (
+                <p className="mt-4 text-sm font-medium text-[#3A3A3A]/80">
+                  Got an urgent project? WhatsApp us any time. We&apos;re almost always available.
+                </p>
+              )}
             </div>
 
             {/* Quick Response Guarantee */}
@@ -323,7 +382,9 @@ export default function ContactSection() {
               </div>
               <h4 className="text-lg font-bold text-[#3A3A3A] mb-2">Quick Response Guarantee</h4>
               <p className="text-sm text-[#3A3A3A]/70 mb-4">
-                We typically respond within 2-4 hours during business days. For urgent inquiries, please use WhatsApp.
+                Fast Response Guarantee — We respond to every message within 2–4 hours on business days. Need something
+                urgent? WhatsApp is the fastest way to reach us —{' '}
+                {variant === 'contact' ? 'we are almost always online.' : "we're almost always online."}
               </p>
               <a 
                 href="https://wa.me/923235517140"
@@ -332,7 +393,7 @@ export default function ContactSection() {
                 className="inline-flex items-center text-[#8C52FF] font-semibold hover:text-[#A2B52A] transition-colors"
               >
                 <i className="fab fa-whatsapp mr-2"></i>
-                WhatsApp Us
+                Chat With Us on WhatsApp — We Respond Fast
                 <i className="fas fa-arrow-right ml-2 text-sm"></i>
               </a>
             </div>

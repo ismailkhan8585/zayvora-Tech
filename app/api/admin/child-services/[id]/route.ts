@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth"
+import { authenticateAdminRequest } from '@/lib/adminAuth'
 import { prisma } from '@/lib/prisma'
 
 
@@ -9,6 +8,11 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await authenticateAdminRequest(request)
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const { id } = await params
   try {
     const childService = await prisma.childService.findUnique({
@@ -17,8 +21,7 @@ export async function GET(
         parentService: {
           select: {
             id: true,
-            title: true,
-            icon: true
+            title: true
           }
         }
       }
@@ -41,15 +44,15 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
   
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   try {
     const body = await request.json()
-    const { name, description, shortDescription, imageUrl, icon, price, duration, features, technologies, active, order } = body
+    const { name, description, shortDescription, imageUrl, price, duration, features, technologies, active, order } = body
 
     const childService = await prisma.childService.update({
       where: { id },
@@ -57,7 +60,6 @@ export async function PUT(
         name,
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
-        icon: icon || '',
         imageUrl: imageUrl || '',
         features: features || [],
         technologies: technologies || [],
@@ -81,9 +83,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
-  const session = await getServerSession(authOptions)
+  const session = await authenticateAdminRequest(request)
   
-  if (!session || session.user.role !== 'ADMIN') {
+  if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

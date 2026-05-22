@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useState, useEffect } from 'react';
 import {
   Facebook,
   Instagram,
@@ -11,7 +12,6 @@ import {
   Store,
   ShoppingCart,
   Globe,
-  TrendingUp,
   Users,
   ArrowRight,
   MessageCircle
@@ -105,19 +105,22 @@ export default function GlobalReachSection() {
           <h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
           >
-            Reach{' '}
+            Your Next Customer Is Already Online.{' '}
             <span className="relative inline-block">
-              <span className="text-[#b5cc00]">Billions</span>
+              <span className="text-[#b5cc00]">Are They Finding You?</span>
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#b5cc00]/30 rounded-full"></span>
-            </span>{' '}
-            of Customers Worldwide
+            </span>
           </h2>
 
           <p
             className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed"
           >
-            Through our integrated digital presence solutions, your business can tap into billions of active users 
-            across social media and e-commerce platforms worldwide.
+            Over 15 billion people use social media and e-commerce platforms every single month. Your business
+            already has access to every one of them — if you show up right. Most businesses post randomly, open a
+            store and forget it, and run ads with no real strategy. The result? Wasted money. Zero growth.
+            Frustrated owners. Zayvora Tech builds your presence on every platform that matters — and manages it
+            daily. We don&apos;t just create accounts. We build audiences, drive traffic, and turn scrollers into
+            buyers.
           </p>
         </div>
 
@@ -210,12 +213,13 @@ export default function GlobalReachSection() {
                 integration, we handle everything.
               </p>
               
-              <button
+              <Link
+                href="#contact"
                 className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#b5cc00] to-[#7b2fbe] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                Start Your Global Journey
+                Claim Your Global Presence Now →
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

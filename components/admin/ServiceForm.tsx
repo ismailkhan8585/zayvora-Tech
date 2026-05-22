@@ -13,20 +13,6 @@ interface ServiceFormProps {
   onCancel: () => void
 }
 
-const ICONS = [
-  'presence',
-  'social',
-  'ecommerce',
-  'web',
-  'ads',
-  'design',
-  'video',
-  'content',
-  'b2b',
-  'software',
-  'branding',
-]
-
 export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFormProps) {
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(service?.imageUrl || '')
@@ -66,7 +52,6 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
         title: data.title,
         description: data.description,
         shortDescription: data.shortDescription || '',
-        icon: data.icon || null,
         features: featuresArray,
         active: data.active,
         order: data.order || 0,
@@ -198,45 +183,8 @@ export default function ServiceForm({ service, onSuccess, onCancel }: ServiceFor
             </div>
           </div>
 
-          {/* Icon Selection with Upload Option */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
-            <label className="block text-sm font-bold text-gray-700 mb-3">
-              <i className="fas fa-icon mr-2 text-primary"></i>
-              Service Icon
-            </label>
-            <div className="space-y-4">
-              {/* Upload custom icon */}
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 hover:border-primary/50 transition-all">
-                <input
-                  type="file"
-                  accept="image/*"
-                  {...register('iconImage')}
-                  className="hidden"
-                  id="icon-upload"
-                />
-                <label htmlFor="icon-upload" className="cursor-pointer flex items-center gap-2 text-gray-600 hover:text-primary">
-                  <i className="fas fa-upload"></i>
-                  <span>Upload custom icon (optional)</span>
-                </label>
-              </div>
-              
-              {/* Or select from predefined icons */}
-              <select
-                {...register('icon')}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300"
-              >
-                <option value="">Select a predefined icon</option>
-                {ICONS.map((icon) => (
-                  <option key={icon} value={icon}>
-                    {icon.charAt(0).toUpperCase() + icon.slice(1).replace(/-/g, ' ')}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
           {/* Features */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <label className="block text-sm font-bold text-gray-700 mb-3">
               <i className="fas fa-list mr-2 text-primary"></i>
               Features

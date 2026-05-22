@@ -116,43 +116,43 @@ import { CheckCircle2, Layers, Users, HeadphonesIcon, BarChart3, Globe, Wallet, 
 const advantages = [
   {
     icon: Layers,
-    title: 'All-In-One Solution',
-    description: 'From design to e-commerce to ads — one company handles everything.'
+    title: 'Everything Under One Roof',
+    description: 'No chasing 5 agencies. No dropped balls. One team, one fee, one result.'
   },
   {
     icon: Shield,
-    title: 'Lifetime Support',
-    description: 'We are a long-term partner, not a one-time vendor.'
+    title: 'We Stay With You Forever',
+    description: 'Not a project vendor. A long-term growth partner embedded in your success.'
   },
   {
     icon: Users,
-    title: 'No Recruitment Needed',
-    description: 'Businesses save the cost of hiring a full digital team in-house.'
+    title: 'Skip the Hiring Headache',
+    description: 'No salaries, no training, no HR costs. Just results delivered every month.'
   },
   {
     icon: Globe,
-    title: 'Multi-Platform Expertise',
-    description: 'We operate across 15+ platforms simultaneously for each client.'
+    title: '15+ Platforms Managed Simultaneously',
+    description: 'Facebook, TikTok, Amazon, Daraz, and more. All active. All professional.'
   },
   {
     icon: HeadphonesIcon,
-    title: 'Dedicated Account Manager',
-    description: 'Every client has a dedicated point of contact.'
+    title: 'One Person Who Knows Your Business',
+    description: 'Your dedicated manager is always one call or message away.'
   },
   {
     icon: BarChart3,
-    title: 'Transparent Reporting',
-    description: 'Monthly reports on every KPI — followers, sales, ad ROI, traffic.'
+    title: 'You See Everything',
+    description: 'Monthly KPI reports: followers, sales, ad ROAS, traffic. No fluff. Just numbers.'
   },
   {
     icon: Globe,
-    title: 'Pakistan-Based & Global',
-    description: 'Deep understanding of the local market with global reach.'
+    title: 'Local Roots. Global Reach.',
+    description: 'We know Pakistan\'s market and we know how to scale internationally.'
   },
   {
     icon: Wallet,
-    title: 'Affordable Retainer Model',
-    description: 'Pay one fee, get a full digital department.'
+    title: 'A Full Digital Department',
+    description: 'One Fixed Monthly Fee. Predictable cost. Unlimited value. No surprises.'
   }
 ]
 
@@ -177,7 +177,8 @@ export default function WhyChooseUs() {
           <h2 
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d0d0d] mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300"
           >
-            Why Choose <span className="text-[#b5cc00] relative inline-block">Zayvora Tech?
+            Why Smart Business Owners Choose{' '}
+            <span className="text-[#b5cc00] relative inline-block">Zayvora Tech Over Hiring In-House
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#b5cc00]/30 rounded-full"></span>
             </span>
           </h2>
@@ -185,8 +186,8 @@ export default function WhyChooseUs() {
           <p 
             className="text-lg md:text-xl text-[#0d0d0d]/80 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400"
           >
-            In a crowded digital services market, Zayvora Tech stands apart through genuine commitment, 
-            comprehensive coverage, and a lifetime partnership model.
+            Hiring a full digital team costs PKR 500,000+/month in salaries alone. Zayvora Tech gives you all of
+            that — for a fraction of the price.
           </p>
         </div>
 

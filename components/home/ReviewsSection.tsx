@@ -10,6 +10,7 @@ interface Review {
   name: string
   role: string
   company: string
+  city?: string
   content: string
   imageUrl: string
   rating: number
@@ -28,58 +29,37 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
   const defaultReviews: Review[] = [
     {
       id: '1',
-      name: 'Ahmed Hassan',
-      role: 'CEO',
-      company: 'TechCorp Saudi',
-      content: 'Zayvora Tech transformed our entire digital infrastructure. Their team delivered a robust e-commerce platform that increased our sales by 150% within the first quarter. Exceptional technical expertise and project management.',
+      name: 'Hassan Farooq',
+      role: 'Owner',
+      company: 'Karachi Leather Goods Co.',
+      city: 'Karachi',
+      content:
+        'Our Daraz store was dead for months. Zayvora rebuilt listings, fixed ads, and handling daily ops — sales tripled in 90 days and we finally stopped bleeding money on PPC.',
       imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
+      rating: 5,
     },
     {
       id: '2',
-      name: 'Sarah Mohammed',
-      role: 'Marketing Director',
-      company: 'Innovate Solutions',
-      content: 'Working with Zayvora has been a game-changer for our brand. They developed a stunning mobile app that our users love. The team was responsive, creative, and truly cared about our success. Highly recommended!',
+      name: 'Ayesha Malik',
+      role: 'Founder',
+      company: 'GlowSkin Naturals',
+      city: 'Lahore',
+      content:
+        'They run our Instagram, Meta ads, and WhatsApp leads end-to-end. ROAS went from confusing to measurable — we scaled from weekend orders to steady daily revenue.',
       imageUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
+      rating: 5,
     },
     {
       id: '3',
-      name: 'Omar Ali',
-      role: 'Founder',
-      company: 'Startup Hub',
-      content: 'Outstanding technical expertise. They understood our requirements perfectly and delivered a flawless solution ahead of schedule. Their cloud migration services saved us 40% on infrastructure costs.',
+      name: 'Bilal Sheikh',
+      role: 'Managing Partner',
+      company: 'Northern Foods Supply',
+      city: 'Islamabad',
+      content:
+        'One team handles our site, Amazon presence, and B2B outreach. We landed two distributor deals in six weeks — something our in-house attempts never achieved.',
       imageUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
+      rating: 5,
     },
-    {
-      id: '4',
-      name: 'Layla Khalid',
-      role: 'CTO',
-      company: 'FinTech ME',
-      content: 'The team at Zayvora demonstrated exceptional skill in developing our financial dashboard. Security was their top priority, and they implemented robust measures that passed all compliance audits.',
-      imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
-    },
-    {
-      id: '5',
-      name: 'Khalid Al-Rashid',
-      role: 'Operations Director',
-      company: 'Logistics Pro',
-      content: 'Our logistics management system needed a complete overhaul. Zayvora delivered a solution that streamlined our operations and reduced processing time by 60%. Their support team is always available when needed.',
-      imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
-    },
-    {
-      id: '6',
-      name: 'Nadia Farouk',
-      role: 'Product Manager',
-      company: 'HealthTech Innovations',
-      content: 'The telemedicine platform Zayvora built for us has received rave reviews from both doctors and patients. The UI/UX design is intuitive, and the performance is flawless. A true partnership!',
-      imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&h=100&q=80',
-      rating: 5
-    }
   ]
 
   const displayReviews = reviews.length > 0 ? reviews : defaultReviews
@@ -182,7 +162,8 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
                       {review.name}
                     </h4>
                     <p className="text-xs text-[#3A3A3A]/60">
-                      {review.role} {review.company && `· ${review.company}`}
+                      {review.company}
+                      {review.city ? ` · ${review.city}` : ''}
                     </p>
                   </div>
                 </div>

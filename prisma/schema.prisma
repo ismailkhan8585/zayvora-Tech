@@ -73,7 +73,6 @@ model Service {
   title       String
   description String
   shortDescription String
-  icon        String
   imageUrl    String?
   features    String[] 
   active      Boolean  @default(true)
@@ -89,7 +88,6 @@ model ChildService {
   name              String
   description       String
   shortDescription  String?
-  icon              String?
   imageUrl          String?
   features          String[] @default([])
   price             String?

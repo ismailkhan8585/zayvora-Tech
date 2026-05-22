@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from "next/link"
 import {
   ArrowRight,
@@ -28,33 +29,39 @@ import {
 
 const problems = [
   {
-    title: "No Clear Business Idea",
-    description: "You have passion and drive, but struggle to identify a profitable business opportunity that matches your skills and market demand.",
+    title: "You Have Drive. You Need Direction.",
+    description:
+      "You have passion and energy but can't identify the right business that matches your skills, capital, and the current market. We map it for you.",
     icon: Lightbulb,
   },
   {
-    title: "Failed Business Attempts",
-    description: "You've tried starting businesses before, but they didn't work out due to poor planning, weak marketing, or lack of strategy.",
+    title: "You've Tried Before. This Time Will Be Different.",
+    description:
+      "Past attempts failed from poor planning, weak marketing, or no strategy. We give you the exact blueprint that works — built around your specific situation.",
     icon: AlertTriangle,
   },
   {
-    title: "No Investment Capital",
-    description: "You want to start a business but lack the funds to invest in traditional business models, leaving you feeling stuck.",
+    title: "Zero Capital Is Not Zero Opportunity.",
+    description:
+      "You want to start but don't have funds for traditional models. We'll show you exactly which businesses you can start right now — with minimal or zero investment.",
     icon: PiggyBank,
   },
   {
-    title: "Existing Business Not Growing",
-    description: "You have an online business, but it's not generating enough revenue or attracting customers despite your efforts.",
+    title: "You're Open. But You're Not Growing.",
+    description:
+      "You have an online business that isn't generating the revenue it should be. We audit it, fix it, and scale it. Guaranteed improvement — or we don't stop working.",
     icon: TrendingUp,
   },
   {
-    title: "Overwhelmed by Complexity",
-    description: "The business world feels confusing with too many options, tools, and strategies - you don't know where to start.",
+    title: "We Cut Through the Noise — For You.",
+    description:
+      "Too many platforms, strategies, and tools. You don't know where to start. We simplify everything into one clear plan and execute it, step by step.",
     icon: Target,
   },
   {
-    title: "Lack of Technical Skills",
-    description: "You have great business ideas but lack the technical knowledge to build websites, apps, or digital marketing systems.",
+    title: "Great Ideas Don't Need Tech Skills — They Need the Right Team.",
+    description:
+      "You have the vision. We have the developers, designers, and marketers. Together, nothing stops you.",
     icon: Code,
   },
 ]
@@ -95,43 +102,49 @@ const solutions = [
 const roadmap = [
   {
     step: "01",
-    title: "Idea & Validation",
-    description: "Transform your concept into a validated business opportunity with market research and feasibility analysis.",
+    title: "Find Your Million-Rupee Idea",
+    description:
+      "We research the market, validate your concept against real demand, and confirm it has the legs to generate real income before you invest a single rupee.",
     icon: Lightbulb,
     color: "from-blue-500 to-cyan-500",
   },
   {
     step: "02",
-    title: "Strategy & Planning",
-    description: "Develop a comprehensive business plan with clear goals, target market, and competitive positioning.",
+    title: "Build Your Battle Plan",
+    description:
+      "A comprehensive business plan — target market defined, competitive positioning set, revenue model built. You know exactly where you're going before you take a step.",
     icon: Target,
     color: "from-purple-500 to-pink-500",
   },
   {
     step: "03",
-    title: "Brand & Identity",
-    description: "Create a professional brand identity that resonates with your audience and builds market credibility.",
+    title: "Look Like a Leader Before You Launch",
+    description:
+      "We create a brand identity that makes you look established, trustworthy, and premium — so customers say 'yes' before they've even heard your pitch.",
     icon: Star,
     color: "from-orange-500 to-red-500",
   },
   {
     step: "04",
-    title: "Product Development",
-    description: "Build your digital products, websites, or services with modern technology and user-centered design.",
+    title: "Build the Digital Engine That Runs Your Business",
+    description:
+      "Your website, app, store, or platform — built by our engineers using modern technology, designed to convert, and built to scale.",
     icon: Code,
     color: "from-green-500 to-emerald-500",
   },
   {
     step: "05",
-    title: "Launch & Marketing",
-    description: "Execute a strategic launch with marketing campaigns that drive initial customers and revenue.",
+    title: "Go Live. Get Customers. Fast.",
+    description:
+      "We execute a strategic launch — social media, ads, content, outreach — with the single goal of getting you revenue in the shortest time possible.",
     icon: Rocket,
     color: "from-indigo-500 to-purple-500",
   },
   {
     step: "06",
-    title: "Growth & Scaling",
-    description: "Implement systems for sustainable growth, automation, and expanding your market reach.",
+    title: "Build the Machine That Keeps Growing",
+    description:
+      "Automation, systems, team structure, new platforms — we set up everything you need to scale beyond the launch and build a business that grows while you sleep.",
     icon: TrendingUp,
     color: "from-lime-500 to-green-500",
   },
@@ -251,6 +264,21 @@ const benefits = [
   },
 ]
 
+export const metadata: Metadata = {
+  title: 'Business Solutions | Zayvora Tech — Ideas to Launch',
+  description:
+    'Turn your business idea into revenue with Zayvora Tech. We build, launch, and scale complete digital businesses for entrepreneurs and manufacturers across Pakistan.',
+  openGraph: {
+    title: 'Business Solutions | Zayvora Tech',
+    description:
+      'Turn your business idea into revenue with Zayvora Tech — full digital business infrastructure for entrepreneurs and manufacturers across Pakistan.',
+    url: 'https://www.zayvoratech.com/business-solutions',
+    siteName: 'Zayvora Tech',
+    locale: 'en_US',
+    type: 'website',
+  },
+}
+
 export default function BusinessSolutionsPage() {
   return (
     <main className="relative overflow-hidden bg-[#07070d] text-white">
@@ -265,15 +293,17 @@ export default function BusinessSolutionsPage() {
           <div className="mx-auto max-w-4xl space-y-8">
             <div className="space-y-4">
               <span className="inline-flex rounded-full border border-lime-400/40 bg-lime-400/10 px-6 py-2 text-sm font-semibold text-lime-200">
-                Complete Business Growth Solutions
+                From Idea to Income — We Build Your Entire Business Infrastructure
               </span>
               <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Transform Your Idea Into a
-                <span className="bg-gradient-to-r from-lime-400 to-[#B5CC00] bg-clip-text text-transparent"> Thriving Business</span>
+                Stop Starting. Start Succeeding.{' '}
+                <span className="bg-gradient-to-r from-lime-400 to-[#B5CC00] bg-clip-text text-transparent">
+                  We Build the Business You&apos;ve Been Trying to Launch.
+                </span>
               </h1>
               <p className="mx-auto max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
-                From zero to hero - we guide you through every step of building, launching, and scaling a successful business.
-                Whether you have an idea, investment, or just ambition, we'll help you create something extraordinary.
+                Whether you have an idea, investment, or just burning ambition — Zayvora Tech turns it into a real,
+                revenue-generating business. Not in years. In months.
               </p>
             </div>
 
@@ -301,12 +331,9 @@ export default function BusinessSolutionsPage() {
             <span className="inline-flex rounded-full border border-red-400/40 bg-red-400/10 px-6 py-2 text-sm font-semibold text-red-200">
               The Challenges
             </span>
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Why Most Business Attempts Fail
+            <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-[2rem] lg:leading-tight">
+              Sound Familiar? These Are the Exact Reasons Most Businesses Never Take Off — And We Solve Every Single One.
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Before we show you the solution, let's address the common roadblocks that prevent people from building successful businesses.
-            </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -339,11 +366,8 @@ export default function BusinessSolutionsPage() {
               The Solution
             </span>
             <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              How We Turn Challenges Into Success
+              Here&apos;s Exactly What We Do to Turn Your Business Idea Into Unstoppable Revenue.
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Our comprehensive business solutions address every obstacle and provide you with the tools, strategy, and support to build a thriving business.
-            </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -376,10 +400,11 @@ export default function BusinessSolutionsPage() {
               Your Business Journey
             </span>
             <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              6-Step Roadmap to Business Success
+              Your Zero-to-Revenue Blueprint — In 6 Clear Steps
             </h2>
             <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Follow our proven step-by-step process that transforms ideas into profitable businesses.
+              We have taken over 200 businesses from idea to income using this exact process. Here is how it works — and
+              how it works for you.
             </p>
           </div>
 
@@ -509,11 +534,8 @@ export default function BusinessSolutionsPage() {
               The Results
             </span>
             <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Transform Your Business & Life
+              This Is What Happens to Businesses That Work With Zayvora Tech.
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-slate-400">
-              Our clients don't just build businesses - they create freedom, wealth, and the lifestyle they deserve.
-            </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -548,10 +570,11 @@ export default function BusinessSolutionsPage() {
                   Ready to Start?
                 </span>
                 <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                  Your Business Success Story Starts Today
+                  Stop Dreaming About the Business You Want. Let&apos;s Build It — Together. Starting Now.
                 </h2>
                 <p className="text-lg text-slate-300 leading-8">
-                  Don't let another year pass with unfulfilled business dreams. Join hundreds of successful entrepreneurs who transformed their ideas into thriving businesses with our guidance.
+                  Every successful business started with one decision: to stop waiting and start doing. Make that decision
+                  today.
                 </p>
               </div>
 
@@ -560,7 +583,7 @@ export default function BusinessSolutionsPage() {
                   href="/contact"
                   className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-lime-400 to-[#B5CC00] px-8 py-4 text-lg font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-lime-400/25"
                 >
-                  Start Your Business Journey Now
+                  Yes, I&apos;m Ready — Let&apos;s Build My Business
                   <ArrowRight className="ml-3 h-5 w-5" />
                 </Link>
                 <Link
@@ -571,19 +594,11 @@ export default function BusinessSolutionsPage() {
                 </Link>
               </div>
 
-              <div className="flex items-center justify-center gap-8 pt-8 border-t border-white/10">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-lime-400">500+</div>
-                  <div className="text-sm text-slate-400">Businesses Launched</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-lime-400">$50M+</div>
-                  <div className="text-sm text-slate-400">Revenue Generated</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-lime-400">98%</div>
-                  <div className="text-sm text-slate-400">Success Rate</div>
-                </div>
+              <div className="border-t border-white/10 pt-8 text-center text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p>
+                  500+ Businesses We&apos;ve Launched | 200+ Clients Who&apos;ve Hit 6-Figure Revenue | 98% Client
+                  Satisfaction Rate
+                </p>
               </div>
             </div>
           </div>

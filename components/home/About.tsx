@@ -37,8 +37,6 @@ export default function AboutSection() {
     return () => observer.disconnect()
   }, [])
 
-  const [hoveredStat, setHoveredStat] = useState<number | null>(null)
-
   return (
     <section
       ref={sectionRef}
@@ -61,24 +59,19 @@ export default function AboutSection() {
 
             {/* ── NEW: About Zayvora Tech heading + description ── */}
             <div className="stagger-item space-y-2">
-              
-
-              {/* Main heading */}
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-[#0d0d0d]">
-                Your All-in-One{' '}
-                <span className="text-[#8C52FF]">Digital Partner</span>
+                Most Businesses Are Invisible Online.{' '}
+                <span className="text-[#8C52FF]">Yours Won&apos;t Be.</span>
               </h2>
 
-              {/* Description */}
               <p className="text-base sm:text-lg text-[#0d0d0d]/70 leading-relaxed max-w-xl">
-                Zayvora Tech takes full responsibility for your online success. We help
-                manufacturers, retailers, and entrepreneurs escape the headaches of digital
-                operations so you can focus 100% on what you do best — producing quality
-                products and serving customers physically.
+                Your products are great. But if customers can&apos;t find you online, you&apos;re losing
+                sales every single day to competitors who are less skilled — but more visible. Zayvora
+                Tech is the complete digital team you never had to hire. We handle your website, your
+                social media, your online stores, your ads, your branding — everything. One company. One
+                monthly fee. Zero headaches. Manufacturers, retailers, and entrepreneurs across Pakistan
+                and globally trust Zayvora Tech to own their entire online presence — and grow it.
               </p>
-
-              {/* Thin divider */}
-              
             </div>
 
             {/* ── Tab Navigation ── */}
@@ -115,10 +108,8 @@ export default function AboutSection() {
                     Our Vision
                   </h3>
                   <p className="text-base sm:text-lg text-[#0d0d0d]/80 leading-relaxed hover:text-[#0d0d0d] transition-colors duration-300">
-                    To become the leading global platform that eliminates all online business stress —
-                    empowering entrepreneurs worldwide to focus solely on creating great products
-                    while Zayvora Tech professionally handles their complete digital presence,
-                    e-commerce operations, marketing, and growth forever.
+                    To be the world&apos;s most trusted digital growth partner — where every entrepreneur
+                    wakes up to sales, not stress.
                   </p>
                 </div>
               )}
@@ -130,23 +121,9 @@ export default function AboutSection() {
                     Our Mission
                   </h3>
                   <p className="text-base sm:text-lg text-[#0d0d0d]/80 leading-relaxed hover:text-[#0d0d0d] transition-colors duration-300">
-                    Zayvora Tech exists to make business simple, affordable, and tension-free. We
-                    deliver end-to-end online business management — from building powerful digital
-                    identities and e-commerce stores, to daily social media operations, Meta
-                    advertising, video/image content creation, dashboard handling, and lifetime
-                    support — so owners never worry about online tasks again.
+                    To make every great business impossible to ignore online — through strategy,
+                    creativity, and relentless daily execution.
                   </p>
-                  <div className="flex items-center gap-4 pt-4 group cursor-pointer">
-                    <div className="w-12 h-12 bg-[#A2B52A]/10 rounded-full flex items-center justify-center group-hover:bg-[#A2B52A] group-hover:scale-110 transition-all duration-300">
-                      <span className="text-2xl group-hover:scale-110 transition-transform duration-300">⚡</span>
-                    </div>
-                    <div className="group-hover:translate-x-2 transition-transform duration-300">
-                      <div className="font-semibold text-[#3A3A3A] group-hover:text-[#A2B52A] transition-colors duration-300">
-                        Connect Businesses B2C &amp; B2B
-                      </div>
-                      <div className="text-sm text-[#3A3A3A]/60">Minimize costs · Drive sustainable growth</div>
-                    </div>
-                  </div>
                 </div>
               )}
 
@@ -154,28 +131,12 @@ export default function AboutSection() {
               {activeTab === 'values' && (
                 <div className="space-y-4 animate-fade-in">
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#8C52FF] hover:scale-105 transform transition-transform duration-300 inline-block">
-                    Core Values
+                    Our Values
                   </h3>
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      { label: 'Simplicity', emoji: '✨' },
-                      { label: 'Tension-Free Ownership', emoji: '🤝' },
-                      { label: 'Lifetime Partnership', emoji: '♾️' },
-                      { label: 'Minimum Cost, Max Impact', emoji: '🚀' },
-                      { label: 'Professional Excellence', emoji: '🏆' },
-                      { label: 'Trust & Transparency', emoji: '🔍' },
-                    ].map((v, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-2 p-3 bg-white rounded-xl shadow-sm border border-[#8C52FF]/10 hover:shadow-md hover:border-[#8C52FF]/30 hover:scale-105 transform transition-all duration-300 cursor-pointer group"
-                      >
-                        <span className="text-base">{v.emoji}</span>
-                        <span className="font-medium text-[#3A3A3A] text-sm group-hover:text-[#7b2fbe] transition-colors duration-300 leading-tight">
-                          {v.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-base sm:text-lg text-[#0d0d0d]/80 leading-relaxed">
+                    We don&apos;t just deliver work. We deliver results. Honesty, speed, and obsession
+                    with your growth are non-negotiable at Zayvora Tech.
+                  </p>
                 </div>
               )}
             </div>
@@ -203,28 +164,8 @@ export default function AboutSection() {
         
         {/* Description */}
         <p className="text-white/80 text-center text-sm max-w-sm mb-5">
-          Innovating Tomorrow, Today — delivering excellence through innovation and technology
+          Your Business. Our Obsession.
         </p>
-        
-        {/* Stats Row - Clean Metrics */}
-        <div className="flex justify-center gap-6 mb-5">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-[#b5cc00]">15+</div>
-            <div className="text-xs text-white/70 uppercase tracking-wide">Experts</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-[#b5cc00]">98%</div>
-            <div className="text-xs text-white/70 uppercase tracking-wide">Satisfaction</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-[#b5cc00]">500+</div>
-            <div className="text-xs text-white/70 uppercase tracking-wide">Projects</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-[#b5cc00]">200+</div>
-            <div className="text-xs text-white/70 uppercase tracking-wide">Clients</div>
-          </div>
-        </div>
         
         {/* Tags in One Line */}
         <div className="flex flex-wrap justify-center gap-2">
@@ -242,6 +183,27 @@ export default function AboutSection() {
     </div>
   </div>
 </div>
+        </div>
+
+        <div className="stagger-item mt-12 md:mt-16 w-full rounded-3xl border border-[#8C52FF]/15 bg-white/85 p-6 shadow-lg backdrop-blur-sm md:p-8">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-4">
+            {[
+              ['15+', 'Expert Specialists On Your Side'],
+              ['98%', 'Client Satisfaction Rate'],
+              ['500+', 'Projects Delivered On Time'],
+              ['200+', "Businesses We've Grown"],
+            ].map(([num, label]) => (
+              <div key={label} className="text-center">
+                <div className="text-2xl font-black text-[#7b2fbe] md:text-3xl">{num}</div>
+                <div className="mt-1 text-xs font-semibold leading-snug text-[#0d0d0d]/75 md:text-sm">
+                  {label}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm font-semibold text-[#0d0d0d]/80 md:text-base">
+            Numbers don&apos;t lie. Our clients stay because we deliver.
+          </p>
         </div>
       </div>
 

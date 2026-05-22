@@ -32,8 +32,8 @@ export default function LoadingPage() {
           <h1 className="text-2xl font-bold tracking-wide text-white mb-1">
             Zayvora Tech
           </h1>
-          <p className="text-[#b5cc00] font-medium text-sm tracking-widest uppercase mb-4">
-            Innovating Tomorrow, Today
+          <p className="text-[#b5cc00] font-medium text-sm tracking-wide mb-4 px-2">
+            Your Business. Our Obsession.
           </p>
           <p className="text-white/60 text-sm leading-relaxed max-w-[280px] mx-auto">
             Loading cutting-edge IT solutions and digital transformation services.

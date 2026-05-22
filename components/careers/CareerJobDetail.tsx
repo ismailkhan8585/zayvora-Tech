@@ -150,7 +150,7 @@ export default function CareerJobDetail({ jobId }: CareerJobDetailProps) {
 
   if (!job) {
     return (
-      <main className="min-h-screen bg-slate-50 py-24 px-4 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-white/10 py-24 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl rounded-[2rem] border border-slate-200 bg-white p-10 text-center shadow-lg">
           <h1 className="text-3xl font-bold text-slate-900">Job not found</h1>
           <p className="mt-4 text-slate-600">The position you are looking for is not currently available.</p>
@@ -164,75 +164,50 @@ export default function CareerJobDetail({ jobId }: CareerJobDetailProps) {
 
   return (
     <main className="min-h-screen bg-slate-50 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-10 rounded-[2rem] bg-gradient-to-r from-[#8C52FF] to-[#A2B52A] p-10 text-white shadow-2xl">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-white/80">Career opportunity</p>
-              <h1 className="mt-4 text-4xl font-bold leading-tight lg:text-5xl">{job.title}</h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-white/90">
-                {job.shortDescription || job.description || 'Apply today to join our growing team at Zayvora Tech.'}
-              </p>
+      <div className="mx-auto max-w-6xl">
+        {/* Hero Section */}
+        <div className="mb-12 rounded-[2rem] bg-gradient-to-r from-[#8C52FF] to-[#A2B52A] p-8 text-white shadow-2xl sm:p-12">
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-white/80">Apply for this position</p>
+            <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{job.title}</h1>
+            <p className="mt-4 max-w-2xl mx-auto text-base leading-7 text-white/90">
+              {job.shortDescription || job.description || 'Join our team and help build the future of digital solutions.'}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
+                <i className="fas fa-suitcase"></i>
+                {job.department || 'General'}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
+                <i className="fas fa-map-marker-alt"></i>
+                {job.location || 'Remote'}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
+                <i className="fas fa-clock"></i>
+                {job.type || 'Full-time'}
+              </span>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-3xl bg-white/10 p-5 text-sm text-white shadow-xl backdrop-blur-md">
-                <p className="font-semibold">Department</p>
-                <p className="mt-2 text-lg">{job.department || 'General'}</p>
-              </div>
-              <div className="rounded-3xl bg-white/10 p-5 text-sm text-white shadow-xl backdrop-blur-md">
-                <p className="font-semibold">Location</p>
-                <p className="mt-2 text-lg">{job.location || 'Remote'}</p>
-              </div>
-              <div className="rounded-3xl bg-white/10 p-5 text-sm text-white shadow-xl backdrop-blur-md">
-                <p className="font-semibold">Job Type</p>
-                <p className="mt-2 text-lg">{job.type || 'Full-time'}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 inline-flex items-center gap-3 text-sm text-white/80">
-            <i className="fas fa-calendar-alt"></i>
-            <span>{job.postedDate ? `Posted ${job.postedDate}` : 'Posted recently'}</span>
           </div>
         </div>
 
-        <div className="grid gap-8 xl:grid-cols-[1.4fr_0.9fr]">
-          <section className="space-y-10">
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-lg">
-              <div className="mb-6 flex flex-wrap items-center gap-4">
-                <span className="rounded-full bg-[#8C52FF]/10 px-4 py-2 text-sm font-semibold text-[#8C52FF]">
-                  {job.type || 'Full-time'} role
-                </span>
-                <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
-                  {job.location || 'Remote'}
-                </span>
-              </div>
-              <h2 className="text-2xl font-semibold text-slate-900">Role summary</h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">{job.description || 'This role is designed for ambitious professionals who want to build impactful solutions with Zayvora Tech.'}</p>
-            </div>
-
-            {job.responsibilities?.length ? (
-              <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-lg">
-                <h2 className="text-2xl font-semibold text-slate-900">Responsibilities</h2>
-                <ul className="mt-6 space-y-3 text-slate-600">
-                  {job.responsibilities.map((item, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <span className="mt-1 inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#8C52FF]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+          {/* Job Details */}
+          <section className="space-y-6">
+            {job.description ? (
+              <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
+                <h2 className="text-xl font-semibold text-slate-900 mb-4">About this role</h2>
+                <p className="text-slate-600 leading-relaxed">{job.description}</p>
               </div>
             ) : null}
 
             {job.requirements?.length ? (
-              <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-lg">
-                <h2 className="text-2xl font-semibold text-slate-900">Requirements</h2>
-                <ul className="mt-6 space-y-3 text-slate-600">
-                  {job.requirements.map((item, index) => (
+              <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
+                <h2 className="text-xl font-semibold text-slate-900 mb-6">Requirements</h2>
+                <ul className="space-y-3 text-slate-600">
+                  {job.requirements.slice(0, 5).map((item, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <span className="mt-1 inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#A2B52A]" />
-                      <span>{item}</span>
+                      <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-[#A2B52A]" />
+                      <span className="text-sm">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -240,13 +215,13 @@ export default function CareerJobDetail({ jobId }: CareerJobDetailProps) {
             ) : null}
 
             {job.benefits?.length ? (
-              <div className="rounded-[2rem] border border-slate-200 bg-white p-10 shadow-lg">
-                <h2 className="text-2xl font-semibold text-slate-900">What we offer</h2>
-                <ul className="mt-6 space-y-3 text-slate-600">
-                  {job.benefits.map((item, index) => (
+              <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
+                <h2 className="text-xl font-semibold text-slate-900 mb-6">What we offer</h2>
+                <ul className="space-y-3 text-slate-600">
+                  {job.benefits.slice(0, 4).map((item, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <span className="mt-1 inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#B5CC00]" />
-                      <span>{item}</span>
+                      <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-[#8C52FF]" />
+                      <span className="text-sm">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -254,38 +229,15 @@ export default function CareerJobDetail({ jobId }: CareerJobDetailProps) {
             ) : null}
           </section>
 
-          <aside className="space-y-8">
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8C52FF]/10 text-[#8C52FF]">
-                  <i className="fas fa-clipboard-list text-lg"></i>
-                </div>
-                <div>
-                  <p className="text-sm uppercase tracking-[0.24em] text-slate-500">Hiring for</p>
-                  <p className="text-lg font-semibold text-slate-900">{job.title}</p>
-                </div>
+          {/* Application Form */}
+          <aside className="lg:sticky lg:top-8">
+            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl">
+              <div className="mb-6 text-center">
+                <h2 className="text-2xl font-bold text-slate-900">Apply now</h2>
+                <p className="mt-2 text-sm text-slate-600">Fill out the form below to submit your application</p>
               </div>
-              <div className="space-y-4 text-sm text-slate-600">
-                <div className="flex items-center justify-between gap-2 rounded-3xl bg-slate-50 px-4 py-4">
-                  <span className="font-medium text-slate-800">Department</span>
-                  <span>{job.department || 'General'}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-3xl bg-slate-50 px-4 py-4">
-                  <span className="font-medium text-slate-800">Location</span>
-                  <span>{job.location || 'Remote'}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-3xl bg-slate-50 px-4 py-4">
-                  <span className="font-medium text-slate-800">Job type</span>
-                  <span>{job.type || 'Full-time'}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-3xl bg-slate-50 px-4 py-4">
-                  <span className="font-medium text-slate-800">Remote</span>
-                  <span>{job.remote ? 'Available' : 'Not available'}</span>
-                </div>
-              </div>
+              <ApplyForm jobId={job.id} jobTitle={job.title} />
             </div>
-
-            <ApplyForm jobId={job.id} jobTitle={job.title} />
           </aside>
         </div>
       </div>

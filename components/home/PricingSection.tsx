@@ -1,12 +1,10 @@
 'use client'
 
-import { useState } from 'react'
-
 interface PricingTier {
   name: string
   price: string
   period: string
-  description: string
+  pitch: string
   features: string[]
   popular?: boolean
 }
@@ -15,8 +13,9 @@ const pricingTiers: PricingTier[] = [
   {
     name: 'Starter',
     price: 'PKR 25,000',
-    period: '/month',
-    description: '2 social platforms',
+    period: '/mo',
+    pitch:
+      "'Launch Your Digital Presence' — Perfect for new businesses, solo founders, and small brands ready to get online.",
     features: [
       '15 posts/month',
       '1 store setup',
@@ -30,8 +29,8 @@ const pricingTiers: PricingTier[] = [
   {
     name: 'Growth',
     price: 'PKR 55,000',
-    period: '/month',
-    description: '4 platforms',
+    period: '/mo',
+    pitch: `'Scale What's Working' — For businesses ready to grow fast.`,
     features: [
       '30 posts/month',
       '3 e-commerce stores',
@@ -47,8 +46,9 @@ const pricingTiers: PricingTier[] = [
   {
     name: 'Professional',
     price: 'PKR 100,000',
-    period: '/month',
-    description: '6+ platforms (daily content)',
+    period: '/mo',
+    pitch:
+      "'Dominate Your Market' — For serious brands ready to become the undisputed #1 in their niche.",
     features: [
       '30+ creatives',
       'Multi-marketplace presence',
@@ -65,7 +65,8 @@ const pricingTiers: PricingTier[] = [
     name: 'Enterprise',
     price: 'Custom',
     period: '',
-    description: 'Fully customized solution',
+    pitch:
+      "'Built Around Your Business' — Custom strategies for multi-brand companies and international scaling. Let's Talk →",
     features: [
       'Dedicated team',
       'Multi-brand management',
@@ -97,13 +98,12 @@ export default function PricingSection() {
         <div className="text-center mb-4 md:mb-16">
           <div className="bg-gradient-to-r from-[#8C52FF]/8 to-[#A2B52A]/6 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto border border-[#8C52FF]/2">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-3">
-              Simple,{' '}
-              <span className="text-[#8C52FF]">Transparent</span>
-              {' '}Pricing
+              Pick Your Growth Plan —{' '}
+              <span className="text-[#8C52FF]">No Hidden Fees. Ever.</span>
             </h2>
 
             <p className="text-lg md:text-xl mt-4 text-[#3A3A3A]/70 max-w-2xl mx-auto leading-relaxed">
-              Flexible pricing designed for businesses at every stage — fully transparent, no hidden costs.
+              Every plan includes real human experts working on your brand. Not bots. Not interns. Professionals.
             </p>
 
             <div className="flex items-center justify-center gap-2 mt-4">
@@ -125,8 +125,8 @@ export default function PricingSection() {
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#B5CC00] text-black text-xs font-bold px-3 py-1 rounded-full">
-                  MOST POPULAR
+                <div className="absolute -top-4 left-1/2 z-10 w-[calc(100%-1rem)] max-w-[280px] -translate-x-1/2 bg-[#B5CC00] px-2 py-1.5 text-center text-[10px] font-bold leading-tight text-black sm:text-xs">
+                  MOST POPULAR — 60% of our clients choose this.
                 </div>
               )}
 
@@ -140,8 +140,8 @@ export default function PricingSection() {
                     {tier.period}
                   </span>
                 </div>
-                <p className={`text-sm mt-2 ${tier.popular ? 'text-white/80' : 'text-[#3A3A3A]/60'}`}>
-                  {tier.description}
+                <p className={`mt-2 text-xs leading-snug sm:text-sm ${tier.popular ? 'text-white/90' : 'text-[#3A3A3A]/75'}`}>
+                  {tier.pitch}
                 </p>
               </div>
 
@@ -182,6 +182,12 @@ export default function PricingSection() {
             </div>
           ))}
         </div>
+
+        <p className="mb-10 mt-2 max-w-4xl mx-auto border border-[#8C52FF]/20 bg-[#f8f9fa] px-4 py-4 text-center text-sm leading-relaxed text-[#3A3A3A]/85 md:text-base md:leading-relaxed rounded-2xl">
+          No long-term lock-in on Starter plans. Cancel anytime with 30 days notice.{' '}
+          <span className="text-[#8C52FF]/40">|</span> Not sure which plan fits you? WhatsApp us — we&apos;ll tell you
+          exactly what you need. Honestly.
+        </p>
 
         <div className="bg-[#f8f9fa] rounded-3xl p-8 md:p-10 border border-[#8C52FF]/10">
           <h3 className="text-2xl font-bold text-center text-[#3A3A3A] mb-8">
