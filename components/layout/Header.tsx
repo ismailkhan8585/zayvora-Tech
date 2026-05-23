@@ -253,7 +253,7 @@ const Navbar = () => {
                   shadow-lg
                 "
               >
-                Let&apos;s Talk
+                Let&apos;s Talks
               </Link>
             </div>
           </div>
