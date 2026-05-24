@@ -12,6 +12,7 @@ export default function Footer() {
     { href: '/case-studies', label: 'Case Studies' },
     { href: '/testimonials', label: 'Client Reviews' },
     { href: '/careers', label: 'Careers' },
+    { href: '/business-solutions', label: 'Business Solutions' },
     { href: '/faq', label: 'FAQ' },
     
   ];
