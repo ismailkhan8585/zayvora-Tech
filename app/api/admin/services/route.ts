@@ -40,8 +40,8 @@ export async function POST(request: NextRequest) {
         title,
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
-        icon: icon || '',
-        imageUrl: imageUrl || '',
+        icon: icon || null,
+        imageUrl: imageUrl || null,
         features: features || [],
         order: order || 0,
         active: active ?? true

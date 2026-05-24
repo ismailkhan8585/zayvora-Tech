@@ -104,7 +104,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               {/* Icon/Category Badge - Enhanced */}
               <div className="inline-flex justify-center">
                 <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[#b5cc00]/30 to-[#8C52FF]/20 backdrop-blur-xl border border-[#b5cc00]/40 flex items-center justify-center shadow-2xl">
-                  <i className={`fas ${service.icon} text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-[#b5cc00] to-[#8C52FF]`}></i>
+                  <i className="fas fa-cog text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-[#b5cc00] to-[#8C52FF]"></i>
                 </div>
               </div>
                
@@ -205,7 +205,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                       <span className="text-xs font-semibold text-gray-500 block mb-3 uppercase tracking-widest">Service Type</span>
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#7b2fbe]/20 to-[#8C52FF]/20 flex items-center justify-center">
-                          <i className={`fas ${service.icon} text-lg text-[#7b2fbe]`}></i>
+                          <i className="fas fa-cog text-lg text-[#7b2fbe]"></i>
                         </div>
                         <span className="text-gray-900 font-semibold">{service.title}</span>
                       </div>
@@ -279,11 +279,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                             <p className="text-gray-600 text-sm leading-relaxed line-clamp-2">{child.shortDescription}</p>
                           )}
                         </div>
-                        {child.icon && (
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7b2fbe]/20 to-[#8C52FF]/20 flex items-center justify-center ml-3 flex-shrink-0 group-hover:from-[#7b2fbe]/40 group-hover:to-[#8C52FF]/40 transition-all">
-                            <i className={`fas ${child.icon} text-lg text-[#7b2fbe]`}></i>
-                          </div>
-                        )}
                       </div>
                        
                       {/* Price and Duration */}
@@ -372,7 +367,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <i className={`fas ${relatedService.icon} text-6xl text-white/30 group-hover:text-white/50 transition-colors`}></i>
+                            <i className="fas fa-cog text-6xl text-white/30 group-hover:text-white/50 transition-colors"></i>
                           </div>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent group-hover:from-black/70 transition-all duration-300"></div>

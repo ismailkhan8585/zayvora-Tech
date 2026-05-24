@@ -40,7 +40,7 @@ export async function PUT(
 
   try {
     const body = await request.json()
-    const { title, description, shortDescription, features, active, order, imageUrl } = body
+    const { title, description, shortDescription, features, active, order, imageUrl, icon } = body
 
     const service = await prisma.service.update({
       where: { id },
@@ -49,7 +49,8 @@ export async function PUT(
         description,
         shortDescription: shortDescription || description?.slice(0, 150) || '',
         features: features || [],
-        imageUrl: imageUrl || '',
+        icon: icon || null,
+        imageUrl: imageUrl || null,
         order: order || 0,
         active: active ?? true
       }
