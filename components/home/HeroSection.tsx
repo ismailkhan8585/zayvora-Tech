@@ -12,14 +12,14 @@ export default function HeroSection() {
       <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-[#7B2FBE]/20 blur-[180px]" />
 
       {/* Grid overlay */}
-      <div
+      {/* <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
-      />
+      /> */}
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex max-w-4xl min-h-[100svh] flex-col items-center justify-center px-6 py-24 text-center lg:min-h-screen">
